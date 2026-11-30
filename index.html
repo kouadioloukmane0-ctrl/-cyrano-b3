@@ -424,7 +424,7 @@
         showMessage("signupMessage",
           "Compte créé avec succès ! Bienvenue sur Cyrano B3.", true);
         signupForm.reset();
-        updateStudentArea(data.session);
+        await updateStudentArea(data.session);
       } else {
         showMessage("signupMessage",
           "Inscription enregistrée ! Consulte ta boîte e-mail pour confirmer ton adresse avant de te connecter.",
