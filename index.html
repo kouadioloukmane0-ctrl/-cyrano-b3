@@ -471,18 +471,8 @@
     }
   });
 
-  // ESPACE ELEVE
-  function updateStudentArea(session) {
-    if (!session) return;
-
-    const user = session.user;
-
-    document.getElementById("authForms").classList.add("hidden");
-    document.getElementById("studentArea").classList.remove("hidden");
-
-    document.getElementById("studentName").textContent =
-      "Bonjour " + (user.user_metadata.full_name || user.email);
-  }
+  // ESPACES ELEVE ET ADMIN
+async function updateStudentArea(session) {
 
   // DECONNEXION
   document.getElementById("logoutButton").addEventListener("click", async function() {
