@@ -2,885 +2,431 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102c65">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c65">
+<title>CYRANO B3 - Espace éducatif</title>
 
-  <title>CYRANO B3 - Apprendre et réussir</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #172554;
-    }
-
-    header {
-      background: #102c65;
-      color: white;
-      padding: 22px 16px;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 30px;
-      color: #65d6a0;
-    }
-
-    header p {
-      margin-top: 8px;
-    }
-
-    nav {
-      background: white;
-      padding: 15px 8px;
-      text-align: center;
-    }
-
-    nav a {
-      color: #102c65;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 7px;
-      display: inline-block;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #102c65, #167c75);
-      color: white;
-      text-align: center;
-      padding: 55px 20px;
-    }
-
-    .hero h2 {
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      line-height: 1.6;
-      margin-bottom: 22px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #65d6a0;
-      color: #102c65;
-      padding: 13px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-    }
-
-    section {
-      padding: 35px 18px;
-      text-align: center;
-    }
-
-    section h2 {
-      margin-bottom: 22px;
-      color: #102c65;
-    }
-
-    .courses {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      max-width: 800px;
-      margin: auto;
-    }
-
-    .course {
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000010;
-    }
-
-    .course h3 {
-      color: #167c75;
-      margin-bottom: 10px;
-    }
-
-    .course p {
-      line-height: 1.5;
-    }
-
-    .price {
-      background: #e5f5ee;
-      padding: 35px 20px;
-    }
-
-    .price h3 {
-      font-size: 28px;
-      color: #167c75;
-      margin: 15px;
-    }
-
-    .price p {
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-
-    .login {
-      background: white;
-      max-width: 450px;
-      margin: 25px auto;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000010;
-    }
-
-    .login h3 {
-      color: #167c75;
-      margin: 15px 0;
-    }
-
-    .login input {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 15px;
-    }
-
-    .login button {
-      width: 100%;
-      padding: 13px;
-      background: #102c65;
-      color: white;
-      border: none;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .login button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .message {
-      margin-top: 15px;
-      padding: 10px;
-      border-radius: 7px;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .dashboard {
-      background: #f4f7fb;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 15px;
-      text-align: left;
-    }
-
-    .dashboard h3 {
-      color: #102c65;
-      margin-bottom: 15px;
-    }
-
-    .dashboard p {
-      line-height: 1.7;
-      margin-bottom: 10px;
-    }
-
-    .dashboard button {
-      background: #167c75;
-    }
-
-    .admin-title {
-      color: #167c75;
-      font-size: 22px;
-    }
-
-    footer {
-      background: #102c65;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-
-    footer p {
-      margin-top: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .courses {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172554}
+header{background:#102c65;color:white;text-align:center;padding:22px}
+header h1{color:#65d6a0;font-size:30px}
+nav{background:white;padding:14px;text-align:center}
+nav a{display:inline-block;margin:6px;color:#102c65;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(135deg,#102c65,#167c75);color:white;text-align:center;padding:45px 18px}
+.hero h2{font-size:28px;margin-bottom:12px}
+section{padding:30px 18px;text-align:center}
+section h2{margin-bottom:20px;color:#102c65}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:850px;margin:auto}
+.course{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.course h3{color:#167c75;margin-bottom:10px}
+.price{background:#e5f5ee;padding:35px 20px}
+.price h3{font-size:28px;color:#167c75;margin:15px}
+.login{background:white;max-width:450px;margin:25px auto;padding:24px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.login h3{color:#167c75;margin:15px 0}
+input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button,.btn{display:inline-block;background:#102c65;color:white;padding:13px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.6}
+.login form button{width:100%;margin-top:8px}
+.message{padding:12px;margin-top:12px;border-radius:7px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.dashboard{max-width:950px;margin:25px auto;padding:22px;background:white;border-radius:14px;box-shadow:0 3px 12px #0001}
+.welcome{background:linear-gradient(135deg,#102c65,#167c75);color:white;padding:28px;border-radius:12px;text-align:left;margin-bottom:25px}
+.welcome h2{color:#65d6a0;margin-bottom:12px}
+.welcome p{line-height:1.7}
+.dashboard-title{text-align:left;color:#102c65;margin:22px 0 15px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.menu button{background:#f0f5fc;color:#102c65;text-align:left;padding:20px;border:1px solid #e1e8f0;min-height:105px}
+.menu button:hover{background:#e2f5eb}
+.menu strong{display:block;font-size:17px;margin-bottom:8px}
+.menu span{font-size:13px;font-weight:normal}
+.page-content{max-width:850px;margin:25px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:left;line-height:1.8}
+.page-content h2{color:#167c75;margin:18px 0}
+.page-content p{margin-bottom:12px}
+.back{background:#167c75;margin-bottom:20px}
+footer{background:#102c65;color:white;text-align:center;padding:25px;margin-top:35px}
+footer p{margin-top:8px}
+@media(max-width:500px){.welcome{padding:20px}.dashboard{padding:15px}}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>CYRANO B3</h1>
-  <p>Apprendre aujourd'hui, réussir demain.</p>
+<h1>CYRANO B3</h1>
+<p>Apprendre aujourd'hui, réussir demain.</p>
 </header>
 
 <nav>
-  <a href="#accueil">Accueil</a>
-  <a href="#cours">Nos cours</a>
-  <a href="#abonnement">Abonnement</a>
-  <a href="#connexion">Connexion</a>
+<a href="#accueil">Accueil</a>
+<a href="#cours">Nos cours</a>
+<a href="#abonnement">Abonnement</a>
+<a href="#connexion">Connexion</a>
 </nav>
 
 <div class="hero" id="accueil">
-  <h2>Bienvenue sur Cyrano B3</h2>
-
-  <p>
-    Ta plateforme éducative pour progresser,
-    réviser et préparer ton examen du BAC.
-  </p>
-
-  <a href="#cours" class="btn">Découvrir les cours</a>
+<h2>Bienvenue sur Cyrano B3</h2>
+<p>Ta plateforme éducative pour apprendre, progresser et réussir ton BAC.</p>
+<a href="#cours" class="btn" style="background:#65d6a0;color:#102c65">Découvrir nos formations</a>
 </div>
 
 <section id="cours">
-  <h2>Nos formations</h2>
-
-  <div class="courses">
-
-    <div class="course">
-      <h3>📘 Philosophie</h3>
-      <p>
-        Cours simplifiés, dissertations,
-        arguments, citations et méthodes.
-      </p>
-    </div>
-
-    <div class="course">
-      <h3>🇬🇧 Anglais</h3>
-      <p>
-        Vocabulaire, grammaire,
-        expressions et préparation orale.
-      </p>
-    </div>
-
-    <div class="course">
-      <h3>🇪🇸 Espagnol</h3>
-      <p>
-        Leçons, conjugaison,
-        vocabulaire et exercices pratiques.
-      </p>
-    </div>
-
-  </div>
+<h2>Nos formations</h2>
+<div class="courses">
+<div class="course"><h3>📖 Français</h3><p>Grammaire, orthographe, expression écrite et littérature.</p></div>
+<div class="course"><h3>🇬🇧 Anglais</h3><p>Vocabulaire, grammaire et expression orale.</p></div>
+<div class="course"><h3>🇪🇸 Espagnol</h3><p>Conjugaison, vocabulaire et exercices.</p></div>
+<div class="course"><h3>📘 Philosophie</h3><p>Dissertations, citations et méthodes.</p></div>
+</div>
 </section>
 
 <section class="price" id="abonnement">
-  <h2>Notre abonnement</h2>
-
-  <p>Accède à nos cours et fiches de révision.</p>
-
-  <h3>1 000 FCFA / mois</h3>
-
-  <p>Paiement prévu par Wave.</p>
-
-  <a href="#connexion" class="btn">
-    Rejoindre Cyrano B3
-  </a>
+<h2>Notre abonnement</h2>
+<p>Accède à nos formations et fiches de révision.</p>
+<h3>1 000 FCFA / mois</h3>
+<p>Paiement prévu par Wave.</p>
 </section>
 
 <section id="connexion">
+<h2>Espace utilisateur</h2>
 
-  <h2>Espace utilisateur</h2>
+<div class="login">
 
-  <div class="login">
+<div id="authForms">
 
-    <!-- FORMULAIRES D'AUTHENTIFICATION -->
+<h3>Créer un compte</h3>
 
-    <div id="authForms">
+<form id="signupForm">
+<input type="text" id="signupName" placeholder="Nom complet" maxlength="100" autocomplete="name" required>
+<input type="email" id="signupEmail" placeholder="Adresse e-mail" autocomplete="email" required>
+<input type="password" id="signupPassword" placeholder="Mot de passe (6 caractères minimum)" minlength="6" autocomplete="new-password" required>
+<button type="submit" id="signupButton">Créer mon compte</button>
+</form>
 
-      <h3>Créer un compte</h3>
+<div id="signupMessage" class="message hidden"></div>
 
-      <form id="signupForm">
+<hr style="margin:25px 0">
 
-        <input
-          type="text"
-          id="signupName"
-          placeholder="Nom complet"
-          autocomplete="name"
-          maxlength="100"
-          required
-        >
+<h3>Déjà inscrit ? Connexion</h3>
 
-        <input
-          type="email"
-          id="signupEmail"
-          placeholder="Adresse e-mail"
-          autocomplete="email"
-          required
-        >
+<form id="loginForm">
+<input type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email" required>
+<input type="password" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password" required>
+<button type="submit" id="loginButton">Se connecter</button>
+</form>
 
-        <input
-          type="password"
-          id="signupPassword"
-          placeholder="Mot de passe (6 caractères minimum)"
-          minlength="6"
-          autocomplete="new-password"
-          required
-        >
+<div id="loginMessage" class="message hidden"></div>
 
-        <button type="submit" id="signupButton">
-          Créer mon compte
-        </button>
+</div>
+</div>
+</section>
 
-      </form>
+<!-- TABLEAU DE BORD ELEVE -->
 
-      <div
-        id="signupMessage"
-        class="message hidden"
-        aria-live="polite">
-      </div>
+<section id="studentArea" class="hidden">
 
-      <hr style="margin:25px 0;">
+<div class="dashboard">
 
-      <h3>Déjà inscrit ? Connexion</h3>
+<div class="welcome">
+<h2>Bienvenue sur CYRANO B3 ! 🎉</h2>
+<h3>Bienvenue, <span id="studentName">Élève</span> !</h3>
+<p>Nous sommes heureux de te compter parmi nos abonnés.</p>
+<p>Ton espace personnel de formation est maintenant disponible.</p>
+</div>
 
-      <form id="loginForm">
+<h2 class="dashboard-title">🎓 TON ESPACE ÉLÈVE</h2>
+<p style="text-align:left;margin-bottom:20px">Choisis une rubrique pour accéder à tes formations et à tes outils de révision.</p>
 
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Adresse e-mail"
-          autocomplete="email"
-          required
-        >
+<div class="menu">
 
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Mot de passe"
-          autocomplete="current-password"
-          required
-        >
+<button onclick="openPage('francais')">
+<strong>📖 Français</strong>
+<span>Cours, grammaire et orthographe</span>
+</button>
 
-        <button type="submit" id="loginButton">
-          Se connecter
-        </button>
+<button onclick="openPage('anglais')">
+<strong>🇬🇧 Anglais</strong>
+<span>Leçons, vocabulaire et exercices</span>
+</button>
 
-      </form>
+<button onclick="openPage('espagnol')">
+<strong>🇪🇸 Espagnol</strong>
+<span>Conjugaison et apprentissage</span>
+</button>
 
-      <div
-        id="loginMessage"
-        class="message hidden"
-        aria-live="polite">
-      </div>
+<button onclick="openPage('philosophie')">
+<strong>📘 Philosophie</strong>
+<span>Dissertations, citations et méthodes</span>
+</button>
 
-    </div>
+<button onclick="openPage('fiches')">
+<strong>📚 Fiches de révision</strong>
+<span>Retrouver tes documents</span>
+</button>
 
-    <!-- ESPACE ELEVE -->
+<button onclick="openPage('exercices')">
+<strong>✍️ Exercices</strong>
+<span>Tester tes connaissances</span>
+</button>
 
-    <div id="studentArea" class="hidden">
+<button onclick="openPage('abonnementEleve')">
+<strong>💳 Mon abonnement</strong>
+<span>Consulter ton accès et ton abonnement</span>
+</button>
 
-      <h3>🎓 Bienvenue sur ton espace élève !</h3>
+</div>
 
-      <div class="dashboard">
+<button id="logoutButton" style="margin-top:25px;background:#b42318;width:100%">Se déconnecter</button>
 
-        <p>
-          Bonjour,
-          <strong id="studentName"></strong>
-        </p>
+</div>
+</section>
 
-        <p>
-          Ton compte Cyrano B3 est connecté.
-        </p>
+<!-- PAGES DES RUBRIQUES -->
 
-        <p>
-          Tu pourras retrouver ici tes cours,
-          tes fiches de révision et tes exercices.
-        </p>
-
-      </div>
-
-      <button type="button" id="logoutButton">
-        Se déconnecter
-      </button>
-
-      <div
-        id="logoutMessage"
-        class="message hidden"
-        aria-live="polite">
-      </div>
-
-    </div>
-
-    <!-- ESPACE ADMINISTRATEUR -->
-
-    <div id="adminArea" class="hidden">
-
-      <h2 class="admin-title">
-        🔵 Administration CYRANO B3 🟢
-      </h2>
-
-      <div class="dashboard">
-
-        <h3>Bienvenue dans ton espace administrateur !</h3>
-
-        <p>
-          Tu es connecté avec les droits administrateur.
-        </p>
-
-        <p>
-          Cet espace sera destiné à :
-        </p>
-
-        <p>👥 La gestion des élèves</p>
-        <p>📚 La gestion des cours</p>
-        <p>📄 La gestion des fiches</p>
-        <p>💳 La gestion des abonnements</p>
-        <p>📊 Le suivi des paiements</p>
-
-        <p>
-          Les outils de gestion seront ajoutés
-          lors de la prochaine étape.
-        </p>
-
-      </div>
-
-      <button type="button" id="adminLogoutButton">
-        Se déconnecter
-      </button>
-
-    </div>
-
-  </div>
-
+<section id="contentPage" class="hidden">
+<div class="page-content">
+<button class="back" onclick="backToDashboard()">← Retour à mon espace</button>
+<h2 id="pageTitle">Ma formation</h2>
+<div id="pageDescription"></div>
+</div>
 </section>
 
 <footer>
-
-  <h3>CYRANO B3</h3>
-
-  <p>La réussite commence ici.</p>
-
-  <p>© 2026 Cyrano B3 - Tous droits réservés.</p>
-
+<h3>CYRANO B3</h3>
+<p>La réussite commence ici.</p>
+<p>© 2026 Cyrano B3 - Tous droits réservés.</p>
 </footer>
-
-<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://mvdroggateyyxpgcfsyb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
 
-  // CONFIGURATION SUPABASE
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-  const SUPABASE_URL =
-    "https://mvdroggateyyxpgcfsyb.supabase.co";
+const authForms = document.getElementById("authForms");
+const studentArea = document.getElementById("studentArea");
+const contentPage = document.getElementById("contentPage");
 
-  const SUPABASE_KEY =
-    "sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
+let currentSession = null;
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+function showMessage(id, message, success) {
+const el = document.getElementById(id);
+el.textContent = message;
+el.classList.remove("hidden");
+el.style.background = success ? "#e5f5ee" : "#fde8e8";
+el.style.color = success ? "#166534" : "#991b1b";
+}
 
+function hideMessage(id) {
+document.getElementById(id).classList.add("hidden");
+}
 
-  // ELEMENTS HTML
+function loading(id, active, original) {
+const btn = document.getElementById(id);
+btn.disabled = active;
+btn.textContent = active ? "Patientez..." : original;
+}
 
-  const signupForm =
-    document.getElementById("signupForm");
-
-  const loginForm =
-    document.getElementById("loginForm");
-
-  const authForms =
-    document.getElementById("authForms");
-
-  const studentArea =
-    document.getElementById("studentArea");
-
-  const adminArea =
-    document.getElementById("adminArea");
-
-
-  // AFFICHAGE DES MESSAGES
-
-  function showMessage(id, message, success) {
-
-    const element = document.getElementById(id);
-
-    element.textContent = message;
-
-    element.classList.remove("hidden");
-
-    element.style.background =
-      success ? "#e5f5ee" : "#fde8e8";
-
-    element.style.color =
-      success ? "#166534" : "#991b1b";
-  }
-
-
-  function hideMessage(id) {
-
-    document.getElementById(id)
-      .classList.add("hidden");
-
-  }
-
-
-  // GESTION DES BOUTONS
-
-  function setLoading(buttonId, loading, text) {
-
-    const button =
-      document.getElementById(buttonId);
-
-    button.disabled = loading;
-
-    button.textContent =
-      loading ? "Patientez..." : text;
-  }
-
-
-  // AFFICHAGE DES ESPACES
-
-  function updateStudentArea(session) {
-
-    if (!session || !session.user) {
-
-      authForms.classList.remove("hidden");
-
-      studentArea.classList.add("hidden");
-
-      adminArea.classList.add("hidden");
-
-      return;
-    }
-
-    const user = session.user;
-
-    const name =
-      user.user_metadata?.full_name ||
-      user.email ||
-      "Élève";
-
-    document.getElementById("studentName")
-      .textContent = name;
-
-    authForms.classList.add("hidden");
-
-    // Le rôle admin doit être attribué
-    // depuis un environnement de confiance.
-
-    const isAdmin =
-      user.app_metadata?.role === "admin";
-
-    if (isAdmin) {
-
-      studentArea.classList.add("hidden");
-
-      adminArea.classList.remove("hidden");
-
-    } else {
-
-      adminArea.classList.add("hidden");
-
-      studentArea.classList.remove("hidden");
-
-    }
-
-  }
-
-
-  // INSCRIPTION
-
-  signupForm.addEventListener(
-    "submit",
-    async function(event) {
-
-      event.preventDefault();
-
-      hideMessage("signupMessage");
-
-      const name =
-        document.getElementById("signupName")
-          .value.trim();
-
-      const email =
-        document.getElementById("signupEmail")
-          .value.trim();
-
-      const password =
-        document.getElementById("signupPassword")
-          .value;
-
-      if (!name) {
-
-        showMessage(
-          "signupMessage",
-          "Entre ton nom complet.",
-          false
-        );
-
-        return;
-      }
-
-      if (password.length < 6) {
-
-        showMessage(
-          "signupMessage",
-          "Le mot de passe doit contenir au moins 6 caractères.",
-          false
-        );
-
-        return;
-      }
-
-      setLoading(
-        "signupButton",
-        true,
-        "Créer mon compte"
-      );
-
-      try {
-
-        const { data, error } =
-          await supabaseClient.auth.signUp({
-
-            email: email,
-
-            password: password,
-
-            options: {
-
-              data: {
-                full_name: name
-              }
-
-            }
-
-          });
-
-        if (error) throw error;
-
-        signupForm.reset();
-
-        if (data.session) {
-
-          showMessage(
-            "signupMessage",
-            "Compte créé avec succès ! Bienvenue sur Cyrano B3.",
-            true
-          );
-
-          updateStudentArea(data.session);
-
-        } else {
-
-          showMessage(
-            "signupMessage",
-            "Inscription enregistrée ! Consulte ta boîte e-mail pour confirmer ton adresse avant de te connecter.",
-            true
-          );
-
-        }
-
-      } catch (error) {
-
-        showMessage(
-          "signupMessage",
-          "Erreur lors de l'inscription : " +
-          error.message,
-          false
-        );
-
-      } finally {
-
-        setLoading(
-          "signupButton",
-          false,
-          "Créer mon compte"
-        );
-
-      }
-
-    }
-  );
-
-
-  // CONNEXION
-
-  loginForm.addEventListener(
-    "submit",
-    async function(event) {
-
-      event.preventDefault();
-
-      hideMessage("loginMessage");
-
-      const email =
-        document.getElementById("loginEmail")
-          .value.trim();
-
-      const password =
-        document.getElementById("loginPassword")
-          .value;
-
-      setLoading(
-        "loginButton",
-        true,
-        "Se connecter"
-      );
-
-      try {
-
-        const { data, error } =
-          await supabaseClient.auth.signInWithPassword({
-
-            email: email,
-
-            password: password
-
-          });
-
-        if (error) throw error;
-
-        loginForm.reset();
-
-        showMessage(
-          "loginMessage",
-          "Connexion réussie !",
-          true
-        );
-
-        updateStudentArea(data.session);
-
-      } catch (error) {
-
-        showMessage(
-          "loginMessage",
-          "Erreur de connexion : " +
-          error.message,
-          false
-        );
-
-      } finally {
-
-        setLoading(
-          "loginButton",
-          false,
-          "Se connecter"
-        );
-
-      }
-
-    }
-  );
-
-
-  // DECONNEXION
-
-  async function logoutUser() {
-
-    try {
-
-      const { error } =
-        await supabaseClient.auth.signOut();
-
-      if (error) throw error;
-
-      updateStudentArea(null);
-
-      showMessage(
-        "loginMessage",
-        "Tu es déconnecté avec succès.",
-        true
-      );
-
-      document.getElementById("connexion")
-        .scrollIntoView({ behavior: "smooth" });
-
-    } catch (error) {
-
-      showMessage(
-        "logoutMessage",
-        "Erreur de déconnexion : " +
-        error.message,
-        false
-      );
-
-    }
-
-  }
-
-
-  document.getElementById("logoutButton")
-    .addEventListener("click", logoutUser);
-
-
-  document.getElementById("adminLogoutButton")
-    .addEventListener("click", logoutUser);
-
-
-  // VERIFICATION ET RESTAURATION DE SESSION
-
-  async function checkSession() {
-
-    try {
-
-      const { data, error } =
-        await supabaseClient.auth.getSession();
-
-      if (error) throw error;
-
-      updateStudentArea(data.session);
-
-    } catch (error) {
-
-      showMessage(
-        "loginMessage",
-        "Impossible de vérifier la session : " +
-        error.message,
-        false
-      );
-
-    }
-
-  }
-
-
-  // ECOUTE DES CHANGEMENTS DE CONNEXION
-
-  supabaseClient.auth.onAuthStateChange(
-    function(event, session) {
-
-      updateStudentArea(session);
-
-    }
-  );
-
-
-  // DEMARRAGE DU SITE
-
-  checkSession();
+// AFFICHER LE TABLEAU DE BORD
+
+function updateStudentArea(session) {
+currentSession = session;
+
+contentPage.classList.add("hidden");
+
+if (!session || !session.user) {
+studentArea.classList.add("hidden");
+authForms.classList.remove("hidden");
+return;
+}
+
+const user = session.user;
+const name = user.user_metadata?.full_name || user.email || "Élève";
+
+document.getElementById("studentName").textContent = name;
+
+authForms.classList.add("hidden");
+studentArea.classList.remove("hidden");
+}
+
+// INSCRIPTION
+
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+e.preventDefault();
+hideMessage("signupMessage");
+
+const name = document.getElementById("signupName").value.trim();
+const email = document.getElementById("signupEmail").value.trim();
+const password = document.getElementById("signupPassword").value;
+
+loading("signupButton", true, "Créer mon compte");
+
+try {
+const {data, error} = await supabaseClient.auth.signUp({
+email,
+password,
+options: {
+data: {full_name: name}
+}
+});
+
+if (error) throw error;
+
+this.reset();
+
+if (data.session) {
+updateStudentArea(data.session);
+showMessage("signupMessage", "Compte créé avec succès ! Bienvenue sur Cyrano B3.", true);
+} else {
+showMessage("signupMessage", "Inscription enregistrée ! Confirme ton adresse e-mail depuis ta boîte de réception. Tu pourras ensuite te connecter pour accéder à ton espace élève.", true);
+}
+
+} catch(error) {
+showMessage("signupMessage", "Erreur lors de l'inscription : " + error.message, false);
+} finally {
+loading("signupButton", false, "Créer mon compte");
+}
+});
+
+// CONNEXION
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+e.preventDefault();
+hideMessage("loginMessage");
+
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+
+loading("loginButton", true, "Se connecter");
+
+try {
+const {data, error} = await supabaseClient.auth.signInWithPassword({
+email,
+password
+});
+
+if (error) throw error;
+
+this.reset();
+updateStudentArea(data.session);
+
+document.getElementById("studentArea").scrollIntoView({behavior:"smooth"});
+
+} catch(error) {
+showMessage("loginMessage", "Erreur de connexion : " + error.message, false);
+} finally {
+loading("loginButton", false, "Se connecter");
+}
+});
+
+// CONTENU DES RUBRIQUES
+
+const pages = {
+francais: {
+title:"📖 Formation Français",
+description:"<p>Bienvenue dans ton espace de français.</p><p>Tu pourras y retrouver :</p><ul><li>Grammaire et conjugaison</li><li>Orthographe et accords</li><li>Construction des phrases</li><li>Lecture méthodique</li><li>Expression écrite</li></ul><p>Les leçons et exercices seront ajoutés progressivement.</p>"
+},
+anglais: {
+title:"🇬🇧 Formation Anglais",
+description:"<p>Bienvenue dans ton espace d'anglais.</p><ul><li>Vocabulaire</li><li>Grammaire</li><li>Conjugaison</li><li>Expression orale</li><li>Exercices pratiques</li></ul><p>Les leçons seront ajoutées progressivement.</p>"
+},
+espagnol: {
+title:"🇪🇸 Formation Espagnol",
+description:"<p>Bienvenue dans ton espace d'espagnol.</p><ul><li>Vocabulaire</li><li>Conjugaison</li><li>Grammaire</li><li>Compréhension</li><li>Exercices pratiques</li></ul><p>Les leçons seront ajoutées progressivement.</p>"
+},
+philosophie: {
+title:"📘 Formation Philosophie",
+description:"<p>Bienvenue dans ton espace de philosophie.</p><ul><li>Notions philosophiques</li><li>Dissertations</li><li>Arguments et exemples</li><li>Citations et auteurs</li><li>Méthodologie</li></ul><p>Les cours seront ajoutés progressivement.</p>"
+},
+fiches: {
+title:"📚 Fiches de révision",
+description:"<p>Retrouve ici tes fiches de révision.</p><p>Les documents téléchargeables seront ajoutés dans cet espace.</p>"
+},
+exercices: {
+title:"✍️ Mes exercices",
+description:"<p>Bienvenue dans ton espace d'entraînement.</p><p>Des exercices et leurs corrections seront ajoutés progressivement pour t'aider à progresser.</p>"
+},
+abonnementEleve: {
+title:"💳 Mon abonnement",
+description:"<p>Tarif de l'abonnement : <strong>1 000 FCFA par mois</strong>.</p><p>Mode de paiement prévu : Wave.</p><p>Le système de paiement et de validation des abonnements sera activé dans une prochaine étape.</p><p>Cette page ne confirme pas encore un paiement.</p>"
+}
+};
+
+// OUVRIR UNE RUBRIQUE
+
+function openPage(key) {
+if (!currentSession) return;
+
+const page = pages[key];
+if (!page) return;
+
+document.getElementById("pageTitle").textContent = page.title;
+document.getElementById("pageDescription").innerHTML = page.description;
+
+studentArea.classList.add("hidden");
+contentPage.classList.remove("hidden");
+
+contentPage.scrollIntoView({behavior:"smooth"});
+}
+
+// RETOUR AU TABLEAU DE BORD
+
+function backToDashboard() {
+contentPage.classList.add("hidden");
+studentArea.classList.remove("hidden");
+studentArea.scrollIntoView({behavior:"smooth"});
+}
+
+// DECONNEXION
+
+document.getElementById("logoutButton").addEventListener("click", async function() {
+this.disabled = true;
+
+try {
+const {error} = await supabaseClient.auth.signOut();
+if (error) throw error;
+
+updateStudentArea(null);
+showMessage("loginMessage", "Tu es déconnecté. À bientôt sur Cyrano B3 !", true);
+
+document.getElementById("connexion").scrollIntoView({behavior:"smooth"});
+
+} catch(error) {
+alert("Erreur de déconnexion : " + error.message);
+} finally {
+this.disabled = false;
+}
+});
+
+// RESTAURATION DE SESSION
+
+async function checkSession() {
+try {
+const {data, error} = await supabaseClient.auth.getSession();
+if (error) throw error;
+updateStudentArea(data.session);
+} catch(error) {
+showMessage("loginMessage", "Erreur de session : " + error.message, false);
+}
+}
+
+// ECOUTER LES CHANGEMENTS DE SESSION
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+updateStudentArea(session);
+});
+
+// DEMARRAGE
+
+checkSession();
 
 </script>
 
 </body>
 </html>
-
-
-    
