@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyrano B3 - Apprendre et réussir</title>
+  <meta name="theme-color" content="#102c65">
+
+  <title>CYRANO B3 - Apprendre et réussir</title>
 
   <style>
     * {
@@ -31,7 +33,9 @@
       color: #65d6a0;
     }
 
-    header p { margin-top: 8px; }
+    header p {
+      margin-top: 8px;
+    }
 
     nav {
       background: white;
@@ -106,7 +110,9 @@
       margin-bottom: 10px;
     }
 
-    .course p { line-height: 1.5; }
+    .course p {
+      line-height: 1.5;
+    }
 
     .price {
       background: #e5f5ee;
@@ -173,13 +179,46 @@
       overflow-wrap: anywhere;
     }
 
-    .hidden { display: none; }
+    .hidden {
+      display: none !important;
+    }
+
+    .dashboard {
+      background: #f4f7fb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    .dashboard h3 {
+      color: #102c65;
+      margin-bottom: 15px;
+    }
+
+    .dashboard p {
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .dashboard button {
+      background: #167c75;
+    }
+
+    .admin-title {
+      color: #167c75;
+      font-size: 22px;
+    }
 
     footer {
       background: #102c65;
       color: white;
       text-align: center;
       padding: 25px 15px;
+    }
+
+    footer p {
+      margin-top: 8px;
     }
 
     @media (min-width: 600px) {
@@ -206,10 +245,12 @@
 
 <div class="hero" id="accueil">
   <h2>Bienvenue sur Cyrano B3</h2>
+
   <p>
     Ta plateforme éducative pour progresser,
     réviser et préparer ton examen du BAC.
   </p>
+
   <a href="#cours" class="btn">Découvrir les cours</a>
 </div>
 
@@ -220,20 +261,26 @@
 
     <div class="course">
       <h3>📘 Philosophie</h3>
-      <p>Cours simplifiés, dissertations,
-      arguments, citations et méthodes.</p>
+      <p>
+        Cours simplifiés, dissertations,
+        arguments, citations et méthodes.
+      </p>
     </div>
 
     <div class="course">
       <h3>🇬🇧 Anglais</h3>
-      <p>Vocabulaire, grammaire,
-      expressions et préparation orale.</p>
+      <p>
+        Vocabulaire, grammaire,
+        expressions et préparation orale.
+      </p>
     </div>
 
     <div class="course">
       <h3>🇪🇸 Espagnol</h3>
-      <p>Leçons, conjugaison,
-      vocabulaire et exercices pratiques.</p>
+      <p>
+        Leçons, conjugaison,
+        vocabulaire et exercices pratiques.
+      </p>
     </div>
 
   </div>
@@ -241,27 +288,38 @@
 
 <section class="price" id="abonnement">
   <h2>Notre abonnement</h2>
+
   <p>Accède à nos cours et fiches de révision.</p>
+
   <h3>1 000 FCFA / mois</h3>
+
   <p>Paiement prévu par Wave.</p>
-  <a href="#connexion" class="btn">Rejoindre Cyrano B3</a>
+
+  <a href="#connexion" class="btn">
+    Rejoindre Cyrano B3
+  </a>
 </section>
 
 <section id="connexion">
-  <h2>Espace élève</h2>
+
+  <h2>Espace utilisateur</h2>
 
   <div class="login">
+
+    <!-- FORMULAIRES D'AUTHENTIFICATION -->
 
     <div id="authForms">
 
       <h3>Créer un compte</h3>
 
       <form id="signupForm">
+
         <input
           type="text"
           id="signupName"
           placeholder="Nom complet"
           autocomplete="name"
+          maxlength="100"
           required
         >
 
@@ -285,15 +343,21 @@
         <button type="submit" id="signupButton">
           Créer mon compte
         </button>
+
       </form>
 
-      <div id="signupMessage" class="message hidden" aria-live="polite"></div>
+      <div
+        id="signupMessage"
+        class="message hidden"
+        aria-live="polite">
+      </div>
 
       <hr style="margin:25px 0;">
 
       <h3>Déjà inscrit ? Connexion</h3>
 
       <form id="loginForm">
+
         <input
           type="email"
           id="loginEmail"
@@ -313,50 +377,114 @@
         <button type="submit" id="loginButton">
           Se connecter
         </button>
+
       </form>
 
-      <div id="loginMessage" class="message hidden" aria-live="polite"></div>
+      <div
+        id="loginMessage"
+        class="message hidden"
+        aria-live="polite">
+      </div>
 
     </div>
 
+    <!-- ESPACE ELEVE -->
+
     <div id="studentArea" class="hidden">
-      <h3>Bienvenue dans ton espace élève ! 🎉</h3>
-      <p id="studentName"></p>
-      <p style="margin:15px 0;">
-        Ton compte Cyrano B3 est connecté.
-      </p>
+
+      <h3>🎓 Bienvenue sur ton espace élève !</h3>
+
+      <div class="dashboard">
+
+        <p>
+          Bonjour,
+          <strong id="studentName"></strong>
+        </p>
+
+        <p>
+          Ton compte Cyrano B3 est connecté.
+        </p>
+
+        <p>
+          Tu pourras retrouver ici tes cours,
+          tes fiches de révision et tes exercices.
+        </p>
+
+      </div>
+
       <button type="button" id="logoutButton">
         Se déconnecter
       </button>
-      <div id="logoutMessage" class="message hidden"></div>
-    </div>
-     <div id="adminArea" class="hidden">
-    <h2>Administration CYRANO B3 🔵🟢</h2>
 
-    <p>Bienvenue dans ton espace administrateur !</p>
+      <div
+        id="logoutMessage"
+        class="message hidden"
+        aria-live="polite">
+      </div>
 
-    <div class="admin-menu">
-      <button type="button">Gérer les élèves</button>
-      <button type="button">Gérer les cours</button>
-      <button type="button">Gérer les fiches</button>
-      <button type="button">Gérer les abonnements</button>
     </div>
 
-    <p id="adminMessage"></p>
-  </div>
+    <!-- ESPACE ADMINISTRATEUR -->
+
+    <div id="adminArea" class="hidden">
+
+      <h2 class="admin-title">
+        🔵 Administration CYRANO B3 🟢
+      </h2>
+
+      <div class="dashboard">
+
+        <h3>Bienvenue dans ton espace administrateur !</h3>
+
+        <p>
+          Tu es connecté avec les droits administrateur.
+        </p>
+
+        <p>
+          Cet espace sera destiné à :
+        </p>
+
+        <p>👥 La gestion des élèves</p>
+        <p>📚 La gestion des cours</p>
+        <p>📄 La gestion des fiches</p>
+        <p>💳 La gestion des abonnements</p>
+        <p>📊 Le suivi des paiements</p>
+
+        <p>
+          Les outils de gestion seront ajoutés
+          lors de la prochaine étape.
+        </p>
+
+      </div>
+
+      <button type="button" id="adminLogoutButton">
+        Se déconnecter
+      </button>
+
+    </div>
 
   </div>
+
 </section>
 
 <footer>
+
   <h3>CYRANO B3</h3>
+
   <p>La réussite commence ici.</p>
+
   <p>© 2026 Cyrano B3 - Tous droits réservés.</p>
+
 </footer>
+
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
+  // CONFIGURATION SUPABASE
+
   const SUPABASE_URL =
     "https://mvdroggateyyxpgcfsyb.supabase.co";
 
@@ -368,152 +496,391 @@
     SUPABASE_KEY
   );
 
-  const signupForm = document.getElementById("signupForm");
-  const loginForm = document.getElementById("loginForm");
+
+  // ELEMENTS HTML
+
+  const signupForm =
+    document.getElementById("signupForm");
+
+  const loginForm =
+    document.getElementById("loginForm");
+
+  const authForms =
+    document.getElementById("authForms");
+
+  const studentArea =
+    document.getElementById("studentArea");
+
+  const adminArea =
+    document.getElementById("adminArea");
+
+
+  // AFFICHAGE DES MESSAGES
 
   function showMessage(id, message, success) {
+
     const element = document.getElementById(id);
+
     element.textContent = message;
+
     element.classList.remove("hidden");
-    element.style.background = success ? "#e5f5ee" : "#fde8e8";
-    element.style.color = success ? "#166534" : "#991b1b";
+
+    element.style.background =
+      success ? "#e5f5ee" : "#fde8e8";
+
+    element.style.color =
+      success ? "#166534" : "#991b1b";
   }
+
 
   function hideMessage(id) {
-    document.getElementById(id).classList.add("hidden");
+
+    document.getElementById(id)
+      .classList.add("hidden");
+
   }
+
+
+  // GESTION DES BOUTONS
 
   function setLoading(buttonId, loading, text) {
-    const button = document.getElementById(buttonId);
+
+    const button =
+      document.getElementById(buttonId);
+
     button.disabled = loading;
-    button.textContent = loading ? "Patientez..." : text;
+
+    button.textContent =
+      loading ? "Patientez..." : text;
   }
 
-  // CREATION DE COMPTE
-  signupForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
 
-    hideMessage("signupMessage");
+  // AFFICHAGE DES ESPACES
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
+  function updateStudentArea(session) {
 
-    if (password.length < 6) {
-      showMessage("signupMessage",
-        "Le mot de passe doit contenir au moins 6 caractères.", false);
+    if (!session || !session.user) {
+
+      authForms.classList.remove("hidden");
+
+      studentArea.classList.add("hidden");
+
+      adminArea.classList.add("hidden");
+
       return;
     }
 
-    setLoading("signupButton", true, "Créer mon compte");
+    const user = session.user;
 
-    try {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            full_name: name
-          }
-        }
-      });
+    const name =
+      user.user_metadata?.full_name ||
+      user.email ||
+      "Élève";
 
-      if (error) throw error;
+    document.getElementById("studentName")
+      .textContent = name;
 
-      if (data.session) {
-        showMessage("signupMessage",
-          "Compte créé avec succès ! Bienvenue sur Cyrano B3.", true);
-        signupForm.reset();
-        await updateStudentArea(data.session);
-      } else {
-        showMessage("signupMessage",
-          "Inscription enregistrée ! Consulte ta boîte e-mail pour confirmer ton adresse avant de te connecter.",
-          true);
-        signupForm.reset();
+    authForms.classList.add("hidden");
+
+    // Le rôle admin doit être attribué
+    // depuis un environnement de confiance.
+
+    const isAdmin =
+      user.app_metadata?.role === "admin";
+
+    if (isAdmin) {
+
+      studentArea.classList.add("hidden");
+
+      adminArea.classList.remove("hidden");
+
+    } else {
+
+      adminArea.classList.add("hidden");
+
+      studentArea.classList.remove("hidden");
+
+    }
+
+  }
+
+
+  // INSCRIPTION
+
+  signupForm.addEventListener(
+    "submit",
+    async function(event) {
+
+      event.preventDefault();
+
+      hideMessage("signupMessage");
+
+      const name =
+        document.getElementById("signupName")
+          .value.trim();
+
+      const email =
+        document.getElementById("signupEmail")
+          .value.trim();
+
+      const password =
+        document.getElementById("signupPassword")
+          .value;
+
+      if (!name) {
+
+        showMessage(
+          "signupMessage",
+          "Entre ton nom complet.",
+          false
+        );
+
+        return;
       }
 
-    } catch (error) {
-      showMessage("signupMessage",
-        "Erreur lors de l'inscription : " + error.message, false);
-    } finally {
-      setLoading("signupButton", false, "Créer mon compte");
+      if (password.length < 6) {
+
+        showMessage(
+          "signupMessage",
+          "Le mot de passe doit contenir au moins 6 caractères.",
+          false
+        );
+
+        return;
+      }
+
+      setLoading(
+        "signupButton",
+        true,
+        "Créer mon compte"
+      );
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+              data: {
+                full_name: name
+              }
+
+            }
+
+          });
+
+        if (error) throw error;
+
+        signupForm.reset();
+
+        if (data.session) {
+
+          showMessage(
+            "signupMessage",
+            "Compte créé avec succès ! Bienvenue sur Cyrano B3.",
+            true
+          );
+
+          updateStudentArea(data.session);
+
+        } else {
+
+          showMessage(
+            "signupMessage",
+            "Inscription enregistrée ! Consulte ta boîte e-mail pour confirmer ton adresse avant de te connecter.",
+            true
+          );
+
+        }
+
+      } catch (error) {
+
+        showMessage(
+          "signupMessage",
+          "Erreur lors de l'inscription : " +
+          error.message,
+          false
+        );
+
+      } finally {
+
+        setLoading(
+          "signupButton",
+          false,
+          "Créer mon compte"
+        );
+
+      }
+
     }
-  });
+  );
+
 
   // CONNEXION
-  loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
 
-    hideMessage("loginMessage");
+  loginForm.addEventListener(
+    "submit",
+    async function(event) {
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+      event.preventDefault();
 
-    setLoading("loginButton", true, "Se connecter");
+      hideMessage("loginMessage");
+
+      const email =
+        document.getElementById("loginEmail")
+          .value.trim();
+
+      const password =
+        document.getElementById("loginPassword")
+          .value;
+
+      setLoading(
+        "loginButton",
+        true,
+        "Se connecter"
+      );
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+
+            email: email,
+
+            password: password
+
+          });
+
+        if (error) throw error;
+
+        loginForm.reset();
+
+        showMessage(
+          "loginMessage",
+          "Connexion réussie !",
+          true
+        );
+
+        updateStudentArea(data.session);
+
+      } catch (error) {
+
+        showMessage(
+          "loginMessage",
+          "Erreur de connexion : " +
+          error.message,
+          false
+        );
+
+      } finally {
+
+        setLoading(
+          "loginButton",
+          false,
+          "Se connecter"
+        );
+
+      }
+
+    }
+  );
+
+
+  // DECONNEXION
+
+  async function logoutUser() {
 
     try {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
+
+      const { error } =
+        await supabaseClient.auth.signOut();
 
       if (error) throw error;
 
-      showMessage("loginMessage", "Connexion réussie !", true);
-      loginForm.reset();
+      updateStudentArea(null);
+
+      showMessage(
+        "loginMessage",
+        "Tu es déconnecté avec succès.",
+        true
+      );
+
+      document.getElementById("connexion")
+        .scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+
+      showMessage(
+        "logoutMessage",
+        "Erreur de déconnexion : " +
+        error.message,
+        false
+      );
+
+    }
+
+  }
+
+
+  document.getElementById("logoutButton")
+    .addEventListener("click", logoutUser);
+
+
+  document.getElementById("adminLogoutButton")
+    .addEventListener("click", logoutUser);
+
+
+  // VERIFICATION ET RESTAURATION DE SESSION
+
+  async function checkSession() {
+
+    try {
+
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+
+      if (error) throw error;
+
       updateStudentArea(data.session);
 
     } catch (error) {
-      showMessage("loginMessage",
-        "Erreur de connexion : " + error.message, false);
-    } finally {
-      setLoading("loginButton", false, "Se connecter");
+
+      showMessage(
+        "loginMessage",
+        "Impossible de vérifier la session : " +
+        error.message,
+        false
+      );
+
     }
-  });
 
-  // ESPACES ELEVE ET ADMIN
-async function updateStudentArea(session) {
-
-  // DECONNEXION
-  document.getElementById("logoutButton").addEventListener("click", async function() {
-    const button = this;
-    button.disabled = true;
-
-    try {
-      const { error } = await supabaseClient.auth.signOut();
-      if (error) throw error;
-
-      document.getElementById("studentArea").classList.add("hidden");
-      document.getElementById("authForms").classList.remove("hidden");
-
-      showMessage("loginMessage", "Tu es déconnecté.", true);
-
-    } catch (error) {
-      showMessage("logoutMessage",
-        "Erreur : " + error.message, false);
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  // RESTAURATION DE LA SESSION
-  async function checkSession() {
-    try {
-      const { data, error } = await supabaseClient.auth.getSession();
-      if (error) throw error;
-
-      if (data.session) {
-        updateStudentArea(data.session);
-      }
-    } catch (error) {
-      showMessage("loginMessage",
-        "Impossible de vérifier la session : " + error.message, false);
-    }
   }
 
+
+  // ECOUTE DES CHANGEMENTS DE CONNEXION
+
+  supabaseClient.auth.onAuthStateChange(
+    function(event, session) {
+
+      updateStudentArea(session);
+
+    }
+  );
+
+
+  // DEMARRAGE DU SITE
+
   checkSession();
+
 </script>
 
 </body>
 </html>
 
+
+    
