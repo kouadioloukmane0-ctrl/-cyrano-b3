@@ -26,6 +26,7 @@ section h2{margin-bottom:20px;color:#102c65}
 .login{background:white;max-width:450px;margin:25px auto;padding:24px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .login h3{color:#167c75;margin:15px 0}
 input,select,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px;font-family:Arial,sans-serif}
+input[type=file]{background:white}
 textarea{min-height:180px;resize:vertical;line-height:1.6}
 button,.btn{display:inline-block;background:#102c65;color:white;padding:13px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
 button:disabled{opacity:.6;cursor:not-allowed}
@@ -73,6 +74,9 @@ footer p{margin-top:8px}
 .reader-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin-top:18px}
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}
 .filter-row select{flex:1;min-width:180px}
+.resource-image{display:block;max-width:100%;max-height:450px;object-fit:contain;margin:15px auto;border-radius:8px}
+.resource-link{display:inline-block;margin-top:10px;background:#167c75;color:white;padding:10px 14px;border-radius:7px;text-decoration:none;font-weight:bold}
+.file-info{font-size:13px;color:#64748b;margin-top:8px}
 @media(max-width:500px){
  .welcome{padding:20px}
  .dashboard{padding:15px}
@@ -123,7 +127,6 @@ footer p{margin-top:8px}
 <h2>Espace utilisateur</h2>
 <div class="login">
 <div id="authForms">
-
 <h3>Créer un compte</h3>
 <form id="signupForm">
 <input type="text" id="signupName" placeholder="Nom complet" maxlength="100" autocomplete="name" required>
@@ -132,9 +135,7 @@ footer p{margin-top:8px}
 <button type="submit" id="signupButton">Créer mon compte</button>
 </form>
 <div id="signupMessage" class="message hidden"></div>
-
 <hr style="margin:25px 0">
-
 <h3>Déjà inscrit ? Connexion</h3>
 <form id="loginForm">
 <input type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email" required>
@@ -142,12 +143,10 @@ footer p{margin-top:8px}
 <button type="submit" id="loginButton">Se connecter</button>
 </form>
 <div id="loginMessage" class="message hidden"></div>
-
 </div>
 </div>
 </section>
 
-<!-- ESPACE ELEVE -->
 <section id="studentArea" class="hidden">
 <div class="dashboard">
 <div class="welcome">
@@ -156,14 +155,13 @@ footer p{margin-top:8px}
 <p>Retrouve ici tes formations et tes outils de révision.</p>
 <span class="role-label">ESPACE ÉLÈVE</span>
 </div>
-
 <h2 class="dashboard-title">🎓 TON ESPACE ÉLÈVE</h2>
 <div class="menu">
 <button data-page="francais"><strong>📖 Français</strong><span>Cours, grammaire et orthographe</span></button>
 <button data-page="anglais"><strong>🇬🇧 Anglais</strong><span>Leçons, vocabulaire et exercices</span></button>
 <button data-page="espagnol"><strong>🇪🇸 Espagnol</strong><span>Conjugaison et apprentissage</span></button>
 <button data-page="philosophie"><strong>📘 Philosophie</strong><span>Dissertations, citations et méthodes</span></button>
-<button data-page="fiches"><strong>📚 Fiches de révision</strong><span>Retrouver tes documents</span></button>
+<button data-page="fiches"><strong>📚 Fiches de révision</strong><span>Consulter les PDF et les photos</span></button>
 <button data-page="exercices"><strong>✍️ Exercices</strong><span>Tester tes connaissances</span></button>
 <button data-page="abonnement"><strong>💳 Mon abonnement</strong><span>Informations sur les abonnements</span></button>
 </div>
@@ -171,7 +169,6 @@ footer p{margin-top:8px}
 </div>
 </section>
 
-<!-- ESPACE ASSISTANT -->
 <section id="assistantArea" class="hidden">
 <div class="dashboard">
 <div class="welcome">
@@ -180,15 +177,13 @@ footer p{margin-top:8px}
 <p>Gère les contenus pédagogiques et accompagne les élèves de Cyrano B3.</p>
 <span class="role-label">COMPTE ASSISTANT</span>
 </div>
-
 <h2 class="dashboard-title">🛠️ GESTION PÉDAGOGIQUE</h2>
 <div class="menu">
 <button data-page="gestionCours"><strong>📘 Gestion des cours</strong><span>Créer, modifier et publier les leçons</span></button>
-<button data-page="gestionFiches"><strong>📚 Gestion des fiches</strong><span>Ajouter et organiser les fiches PDF</span></button>
+<button data-page="gestionFiches"><strong>📚 Gestion des fiches</strong><span>Ajouter des PDF et des photos</span></button>
 <button data-page="gestionExercices"><strong>✍️ Gestion des exercices</strong><span>Préparer les exercices et corrections</span></button>
 <button data-page="gestionEleves"><strong>👥 Suivi des élèves</strong><span>Consulter les informations autorisées</span></button>
 </div>
-
 <div class="notice">
 <strong>Limites de ton compte :</strong>
 Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les paramètres administrateur.
@@ -197,7 +192,6 @@ Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les par
 </div>
 </section>
 
-<!-- ESPACE ADMINISTRATEUR -->
 <section id="adminArea" class="hidden">
 <div class="dashboard">
 <div class="welcome">
@@ -206,7 +200,6 @@ Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les par
 <p>Voici ton espace de contrôle général de la plateforme Cyrano B3.</p>
 <span class="role-label">ADMINISTRATEUR PRINCIPAL</span>
 </div>
-
 <h2 class="dashboard-title">⚙️ ADMINISTRATION GÉNÉRALE</h2>
 <div class="menu">
 <button data-page="adminEleves"><strong>👥 Gestion des élèves</strong><span>Consulter et gérer les comptes</span></button>
@@ -216,7 +209,6 @@ Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les par
 <button data-page="adminPaiements"><strong>💰 Paiements Wave</strong><span>Suivre les paiements confirmés</span></button>
 <button data-page="adminParametres"><strong>⚙️ Paramètres</strong><span>Configuration de la plateforme</span></button>
 </div>
-
 <div class="notice">
 <strong>Contrôle administrateur :</strong>
 Les fonctions sensibles seront activées progressivement.
@@ -225,7 +217,6 @@ Les fonctions sensibles seront activées progressivement.
 </div>
 </section>
 
-<!-- PAGE DE CONTENU -->
 <section id="contentPage" class="hidden">
 <div class="page-content">
 <button class="back" id="backButton">← Retour à mon espace</button>
@@ -243,21 +234,14 @@ Les fonctions sensibles seront activées progressivement.
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* =====================================
-   CONFIGURATION SUPABASE
-===================================== */
-
 const SUPABASE_URL = "https://mvdroggateyyxpgcfsyb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
+const BUCKET = "cyrano-fiches";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
-/* =====================================
-   ELEMENTS ET VARIABLES
-===================================== */
 
 const authForms = document.getElementById("authForms");
 const studentArea = document.getElementById("studentArea");
@@ -269,8 +253,6 @@ let currentSession = null;
 let currentProfile = null;
 let currentRole = null;
 let editingCourseId = null;
-let currentPageKey = null;
-let currentSubjectFilter = "all";
 
 const subjects = {
   francais: "Français",
@@ -279,30 +261,13 @@ const subjects = {
   philosophie: "Philosophie"
 };
 
-/* =====================================
-   MESSAGES
-===================================== */
-
 function showMessage(id, message, success) {
   const element = document.getElementById(id);
   if (!element) return;
-
   element.textContent = message;
   element.classList.remove("hidden");
   element.style.background = success ? "#e5f5ee" : "#fde8e8";
   element.style.color = success ? "#166534" : "#991b1b";
-}
-
-function hideMessage(id) {
-  const element = document.getElementById(id);
-  if (element) element.classList.add("hidden");
-}
-
-function loading(id, active, original) {
-  const button = document.getElementById(id);
-  if (!button) return;
-  button.disabled = active;
-  button.textContent = active ? "Patientez..." : original;
 }
 
 function makeElement(tag, className, text) {
@@ -311,10 +276,6 @@ function makeElement(tag, className, text) {
   if (text !== undefined) element.textContent = text;
   return element;
 }
-
-/* =====================================
-   AFFICHAGE DES ESPACES
-===================================== */
 
 function hideAllSpaces() {
   studentArea.classList.add("hidden");
@@ -327,7 +288,6 @@ function showLogin() {
   currentSession = null;
   currentProfile = null;
   currentRole = null;
-
   hideAllSpaces();
   authForms.classList.remove("hidden");
 }
@@ -342,10 +302,8 @@ function displayCorrectSpace() {
 
   authForms.classList.add("hidden");
 
-  const fullName =
-    currentProfile.full_name ||
-    currentSession.user.email ||
-    "Utilisateur";
+  const fullName = currentProfile.full_name ||
+    currentSession.user.email || "Utilisateur";
 
   if (currentRole === "admin") {
     document.getElementById("adminName").textContent = fullName;
@@ -358,17 +316,9 @@ function displayCorrectSpace() {
     studentArea.classList.remove("hidden");
   } else {
     authForms.classList.remove("hidden");
-    showMessage(
-      "loginMessage",
-      "Le rôle de ton compte n'est pas reconnu. Contacte l'administrateur.",
-      false
-    );
+    showMessage("loginMessage", "Rôle non reconnu. Contacte l'administrateur.", false);
   }
 }
-
-/* =====================================
-   CHARGER LE PROFIL ET LE ROLE
-===================================== */
 
 async function loadUserProfile(session) {
   if (!session || !session.user) {
@@ -379,50 +329,43 @@ async function loadUserProfile(session) {
   currentSession = session;
 
   try {
-    const { data, error } = await supabaseClient
+    const {data, error} = await supabaseClient
       .from("profiles")
       .select("id, full_name, role")
       .eq("id", session.user.id)
       .single();
 
     if (error) throw error;
-    if (!data) throw new Error("Aucun profil trouvé pour ce compte.");
+    if (!data) throw new Error("Aucun profil trouvé.");
 
     currentProfile = data;
     currentRole = data.role;
     displayCorrectSpace();
-
   } catch (error) {
     hideAllSpaces();
     authForms.classList.remove("hidden");
-
-    showMessage(
-      "loginMessage",
-      "Impossible de charger ton profil : " + error.message,
-      false
-    );
+    showMessage("loginMessage", "Impossible de charger le profil : " + error.message, false);
   }
 }
 
-/* =====================================
-   INSCRIPTION
-===================================== */
+/* INSCRIPTION */
 
 document.getElementById("signupForm").addEventListener("submit", async function(e) {
   e.preventDefault();
-  hideMessage("signupMessage");
 
   const name = document.getElementById("signupName").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
+  const button = document.getElementById("signupButton");
 
-  loading("signupButton", true, "Créer mon compte");
+  button.disabled = true;
+  button.textContent = "Patientez...";
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
+    const {data, error} = await supabaseClient.auth.signUp({
       email,
       password,
-      options: { data: { full_name: name } }
+      options: {data: {full_name: name}}
     });
 
     if (error) throw error;
@@ -430,92 +373,71 @@ document.getElementById("signupForm").addEventListener("submit", async function(
 
     if (data.session) {
       await loadUserProfile(data.session);
-      showMessage("signupMessage", "Ton compte a été créé. Bienvenue sur Cyrano B3 !", true);
+      showMessage("signupMessage", "Compte créé. Bienvenue sur Cyrano B3 !", true);
     } else {
-      showMessage(
-        "signupMessage",
-        "Inscription enregistrée ! Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.",
-        true
-      );
+      showMessage("signupMessage", "Inscription enregistrée. Vérifie ta boîte e-mail puis connecte-toi.", true);
     }
-
   } catch (error) {
-    showMessage("signupMessage", "Erreur lors de l'inscription : " + error.message, false);
+    showMessage("signupMessage", "Erreur : " + error.message, false);
   } finally {
-    loading("signupButton", false, "Créer mon compte");
+    button.disabled = false;
+    button.textContent = "Créer mon compte";
   }
 });
 
-/* =====================================
-   CONNEXION
-===================================== */
+/* CONNEXION */
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
   e.preventDefault();
-  hideMessage("loginMessage");
 
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
+  const button = document.getElementById("loginButton");
 
-  loading("loginButton", true, "Se connecter");
+  button.disabled = true;
+  button.textContent = "Patientez...";
 
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const {data, error} = await supabaseClient.auth.signInWithPassword({
       email,
       password
     });
 
     if (error) throw error;
-
     this.reset();
     await loadUserProfile(data.session);
-
-    if (currentProfile) {
-      document.getElementById("connexion").scrollIntoView({behavior:"smooth"});
-    }
-
   } catch (error) {
     showMessage("loginMessage", "Erreur de connexion : " + error.message, false);
   } finally {
-    loading("loginButton", false, "Se connecter");
+    button.disabled = false;
+    button.textContent = "Se connecter";
   }
 });
 
-/* =====================================
-   OUTILS DE COURS
-===================================== */
+/* COURS */
 
 function subjectLabel(subject) {
   return subjects[subject] || subject;
 }
 
-function formatDate(dateValue) {
-  if (!dateValue) return "";
-  return new Date(dateValue).toLocaleDateString("fr-FR");
+function formatDate(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleDateString("fr-FR");
 }
 
 function isContentManager() {
   return currentRole === "admin" || currentRole === "assistant";
 }
 
-/* =====================================
-   FORMULAIRE DE CREATION DE COURS
-===================================== */
-
 function renderCourseManager(container) {
   container.textContent = "";
 
-  const intro = makeElement(
-    "p",
-    "",
-    "Crée tes leçons, enregistre-les en brouillon ou publie-les pour les élèves."
-  );
-  container.appendChild(intro);
+  container.appendChild(makeElement(
+    "p", "", "Crée tes leçons, enregistre-les en brouillon ou publie-les."
+  ));
 
-  const formCard = makeElement("div", "form-card");
-  const formTitle = makeElement("h3", "", "✏️ Ajouter un nouveau cours");
-  formTitle.style.color = "#102c65";
-  formCard.appendChild(formTitle);
+  const card = makeElement("div", "form-card");
+  card.appendChild(makeElement("h3", "", "✏️ Ajouter un nouveau cours"));
 
   const form = document.createElement("form");
   form.id = "courseForm";
@@ -523,7 +445,6 @@ function renderCourseManager(container) {
   const subjectLabelElement = makeElement("label", "", "Matière");
   const subjectSelect = document.createElement("select");
   subjectSelect.id = "courseSubject";
-  subjectSelect.required = true;
 
   Object.entries(subjects).forEach(([value, label]) => {
     const option = document.createElement("option");
@@ -535,38 +456,30 @@ function renderCourseManager(container) {
   const titleLabel = makeElement("label", "", "Titre du cours");
   const titleInput = document.createElement("input");
   titleInput.id = "courseTitle";
-  titleInput.type = "text";
   titleInput.maxLength = 180;
-  titleInput.placeholder = "Exemple : Les accords du participe passé";
+  titleInput.placeholder = "Titre du cours";
   titleInput.required = true;
 
   const contentLabel = makeElement("label", "", "Contenu de la leçon");
   const contentInput = document.createElement("textarea");
   contentInput.id = "courseContent";
-  contentInput.placeholder = "Écris ici le contenu complet de ton cours...";
+  contentInput.placeholder = "Écris ici ton cours...";
   contentInput.required = true;
 
   const actions = makeElement("div", "form-actions");
 
-  const draftButton = document.createElement("button");
+  const draftButton = makeElement("button", "", "Enregistrer brouillon");
   draftButton.type = "submit";
-  draftButton.id = "saveDraftButton";
-  draftButton.textContent = "Enregistrer brouillon";
   draftButton.dataset.status = "draft";
 
-  const publishButton = document.createElement("button");
+  const publishButton = makeElement("button", "", "Publier le cours");
   publishButton.type = "submit";
-  publishButton.id = "publishCourseButton";
-  publishButton.textContent = "Publier le cours";
-  publishButton.style.background = "#167c75";
   publishButton.dataset.status = "published";
+  publishButton.style.background = "#167c75";
 
-  const cancelButton = document.createElement("button");
+  const cancelButton = makeElement("button", "secondary hidden", "Annuler la modification");
   cancelButton.type = "button";
-  cancelButton.className = "secondary";
-  cancelButton.textContent = "Annuler la modification";
   cancelButton.id = "cancelCourseButton";
-  cancelButton.classList.add("hidden");
 
   actions.append(draftButton, publishButton, cancelButton);
 
@@ -580,30 +493,18 @@ function renderCourseManager(container) {
     actions, message
   );
 
-  formCard.appendChild(form);
-  container.appendChild(formCard);
+  card.appendChild(form);
+  container.appendChild(card);
 
-  const listTitle = makeElement("h3", "", "📚 Mes cours enregistrés");
-  listTitle.style.color = "#102c65";
-  listTitle.style.marginTop = "25px";
-  container.appendChild(listTitle);
-
+  container.appendChild(makeElement("h3", "", "📚 Mes cours enregistrés"));
   const list = makeElement("div", "course-list");
   list.id = "managerCourseList";
   container.appendChild(list);
 
   form.addEventListener("submit", saveCourse);
-
-  cancelButton.addEventListener("click", () => {
-    resetCourseForm();
-  });
-
+  cancelButton.addEventListener("click", resetCourseForm);
   loadManagerCourses();
 }
-
-/* =====================================
-   REINITIALISER LE FORMULAIRE
-===================================== */
 
 function resetCourseForm() {
   const form = document.getElementById("courseForm");
@@ -611,43 +512,30 @@ function resetCourseForm() {
 
   form.reset();
   editingCourseId = null;
-
   document.getElementById("courseFormMessage").classList.add("hidden");
   document.getElementById("cancelCourseButton").classList.add("hidden");
-
-  document.getElementById("saveDraftButton").textContent = "Enregistrer brouillon";
-  document.getElementById("publishCourseButton").textContent = "Publier le cours";
 }
-
-/* =====================================
-   ENREGISTRER OU PUBLIER UN COURS
-===================================== */
 
 async function saveCourse(e) {
   e.preventDefault();
 
   if (!isContentManager() || !currentSession) {
-    alert("Tu n'as pas l'autorisation de publier un cours.");
+    alert("Tu n'as pas l'autorisation.");
     return;
   }
 
   const subject = document.getElementById("courseSubject").value;
   const title = document.getElementById("courseTitle").value.trim();
   const content = document.getElementById("courseContent").value.trim();
-
-  const submitter = e.submitter;
-  const status = submitter ? submitter.dataset.status : "draft";
+  const status = e.submitter?.dataset.status || "draft";
 
   if (!title || !content) {
-    showMessage("courseFormMessage", "Remplis le titre et le contenu du cours.", false);
+    showMessage("courseFormMessage", "Remplis le titre et le contenu.", false);
     return;
   }
 
-  const saveDraftButton = document.getElementById("saveDraftButton");
-  const publishButton = document.getElementById("publishCourseButton");
-
-  saveDraftButton.disabled = true;
-  publishButton.disabled = true;
+  const buttons = document.querySelectorAll("#courseForm button[type=submit]");
+  buttons.forEach(button => button.disabled = true);
 
   try {
     const courseData = {
@@ -661,384 +549,423 @@ async function saveCourse(e) {
     let result;
 
     if (editingCourseId) {
-      result = await supabaseClient
-        .from("courses")
-        .update(courseData)
-        .eq("id", editingCourseId);
+      result = await supabaseClient.from("courses")
+        .update(courseData).eq("id", editingCourseId);
     } else {
       courseData.created_by = currentSession.user.id;
-
-      result = await supabaseClient
-        .from("courses")
-        .insert(courseData);
+      result = await supabaseClient.from("courses").insert(courseData);
     }
 
     if (result.error) throw result.error;
 
-    showMessage(
-      "courseFormMessage",
-      editingCourseId
-        ? "Le cours a bien été modifié."
-        : status === "published"
-          ? "Le cours a été publié avec succès."
-          : "Le brouillon a été enregistré.",
-      true
-    );
-
     resetCourseForm();
     await loadManagerCourses();
-
+    alert(status === "published" ? "Cours publié avec succès !" : "Brouillon enregistré.");
   } catch (error) {
-    showMessage(
-      "courseFormMessage",
-      "Impossible d'enregistrer le cours : " + error.message,
-      false
-    );
+    showMessage("courseFormMessage", "Erreur : " + error.message, false);
   } finally {
-    saveDraftButton.disabled = false;
-    publishButton.disabled = false;
+    buttons.forEach(button => button.disabled = false);
   }
 }
-
-/* =====================================
-   AFFICHER LES COURS POUR LE GESTIONNAIRE
-===================================== */
 
 async function loadManagerCourses() {
   const list = document.getElementById("managerCourseList");
   if (!list) return;
 
-  list.textContent = "";
-  list.appendChild(makeElement("p", "empty-state", "Chargement des cours..."));
+  list.textContent = "Chargement...";
 
   try {
-    const { data, error } = await supabaseClient
+    const {data, error} = await supabaseClient
       .from("courses")
       .select("*")
       .order("created_at", {ascending:false});
 
     if (error) throw error;
-
     list.textContent = "";
 
-    if (!data || data.length === 0) {
-      list.appendChild(makeElement("p", "empty-state", "Aucun cours enregistré pour le moment."));
+    if (!data?.length) {
+      list.appendChild(makeElement("p", "empty-state", "Aucun cours enregistré."));
       return;
     }
 
     data.forEach(course => {
       const card = makeElement("article", "lesson-card");
-
-      const title = makeElement("h3", "", course.title);
-      const meta = makeElement(
-        "div",
-        "lesson-meta",
-        subjectLabel(course.subject) + " • Créé le " + formatDate(course.created_at)
-      );
-
-      const status = makeElement(
-        "span",
-        "status " + course.status,
+      card.appendChild(makeElement("h3", "", course.title));
+      card.appendChild(makeElement(
+        "div", "lesson-meta",
+        subjectLabel(course.subject) + " • " + formatDate(course.created_at)
+      ));
+      card.appendChild(makeElement(
+        "span", "status " + course.status,
         course.status === "published" ? "Publié" : "Brouillon"
-      );
+      ));
+      card.appendChild(makeElement("p", "", course.content.slice(0,180)));
 
-      const previewText = course.content.length > 180
-        ? course.content.slice(0, 180) + "..."
-        : course.content;
-
-      const preview = makeElement("p", "", previewText);
       const actions = makeElement("div", "lesson-actions");
 
-      const editButton = makeElement("button", "", "Modifier");
-      editButton.type = "button";
-      editButton.addEventListener("click", () => editCourse(course));
+      const edit = makeElement("button", "", "Modifier");
+      edit.type = "button";
+      edit.addEventListener("click", () => {
+        editingCourseId = course.id;
+        document.getElementById("courseSubject").value = course.subject;
+        document.getElementById("courseTitle").value = course.title;
+        document.getElementById("courseContent").value = course.content;
+        document.getElementById("cancelCourseButton").classList.remove("hidden");
+        document.getElementById("courseForm").scrollIntoView({behavior:"smooth"});
+      });
 
-      const deleteButton = makeElement("button", "danger", "Supprimer");
-      deleteButton.type = "button";
-      deleteButton.addEventListener("click", () => deleteCourse(course));
+      const remove = makeElement("button", "danger", "Supprimer");
+      remove.type = "button";
+      remove.addEventListener("click", async () => {
+        if (!confirm("Supprimer ce cours définitivement ?")) return;
+        const {error} = await supabaseClient.from("courses").delete().eq("id", course.id);
+        if (error) alert("Erreur : " + error.message);
+        else loadManagerCourses();
+      });
 
-      actions.append(editButton, deleteButton);
-      card.append(title, meta, status, preview, actions);
+      actions.append(edit, remove);
+      card.appendChild(actions);
       list.appendChild(card);
     });
-
   } catch (error) {
-    list.textContent = "";
-    list.appendChild(
-      makeElement("p", "empty-state", "Erreur de chargement : " + error.message)
-    );
+    list.textContent = "Erreur de chargement : " + error.message;
   }
 }
-
-/* =====================================
-   MODIFIER UN COURS
-===================================== */
-
-function editCourse(course) {
-  editingCourseId = course.id;
-
-  document.getElementById("courseSubject").value = course.subject;
-  document.getElementById("courseTitle").value = course.title;
-  document.getElementById("courseContent").value = course.content;
-
-  document.getElementById("saveDraftButton").textContent =
-    course.status === "draft" ? "Enregistrer le brouillon" : "Modifier en brouillon";
-
-  document.getElementById("publishCourseButton").textContent =
-    course.status === "published" ? "Enregistrer et publier" : "Publier le cours";
-
-  document.getElementById("cancelCourseButton").classList.remove("hidden");
-
-  document.getElementById("courseForm").scrollIntoView({behavior:"smooth"});
-}
-
-/* =====================================
-   SUPPRIMER UN COURS
-===================================== */
-
-async function deleteCourse(course) {
-  if (!isContentManager()) return;
-
-  const confirmed = confirm(
-    "Veux-tu vraiment supprimer le cours « " + course.title + " » ? Cette action est définitive."
-  );
-
-  if (!confirmed) return;
-
-  try {
-    const { error } = await supabaseClient
-      .from("courses")
-      .delete()
-      .eq("id", course.id);
-
-    if (error) throw error;
-
-    if (editingCourseId === course.id) resetCourseForm();
-
-    await loadManagerCourses();
-    alert("Le cours a été supprimé.");
-
-  } catch (error) {
-    alert("Erreur lors de la suppression : " + error.message);
-  }
-}
-
-/* =====================================
-   COURS COTE ELEVE
-===================================== */
 
 async function renderStudentCourses(container, subjectFilter) {
   container.textContent = "";
 
-  const intro = makeElement(
-    "p",
-    "",
-    "Consulte les leçons publiées par l'équipe pédagogique de Cyrano B3."
-  );
-  container.appendChild(intro);
-
-  const filterRow = makeElement("div", "filter-row");
-  const filterLabel = makeElement("strong", "", "Filtrer par matière :");
-  const select = document.createElement("select");
-
-  const allOption = document.createElement("option");
-  allOption.value = "all";
-  allOption.textContent = "Toutes les matières";
-  select.appendChild(allOption);
-
-  Object.entries(subjects).forEach(([value, label]) => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    select.appendChild(option);
-  });
-
-  select.value = subjectFilter || "all";
-  filterRow.append(filterLabel, select);
-  container.appendChild(filterRow);
+  container.appendChild(makeElement(
+    "p", "", "Consulte les leçons publiées par l'équipe pédagogique."
+  ));
 
   const list = makeElement("div", "course-list");
   container.appendChild(list);
-
-  select.addEventListener("change", () => {
-    renderStudentCourses(container, select.value);
-  });
-
-  list.appendChild(makeElement("p", "empty-state", "Chargement des cours..."));
+  list.textContent = "Chargement des cours...";
 
   try {
-    let query = supabaseClient
-      .from("courses")
+    let query = supabaseClient.from("courses")
       .select("id, subject, title, content, created_at")
       .eq("status", "published")
       .order("created_at", {ascending:false});
 
-    if (subjectFilter && subjectFilter !== "all") {
-      query = query.eq("subject", subjectFilter);
-    }
+    if (subjectFilter) query = query.eq("subject", subjectFilter);
 
-    const { data, error } = await query;
+    const {data, error} = await query;
     if (error) throw error;
 
     list.textContent = "";
 
-    if (!data || data.length === 0) {
-      list.appendChild(makeElement("p", "empty-state", "Aucun cours publié dans cette matière pour le moment."));
+    if (!data?.length) {
+      list.appendChild(makeElement("p", "empty-state", "Aucun cours publié pour le moment."));
       return;
     }
 
     data.forEach(course => {
       const card = makeElement("article", "lesson-card");
-      const title = makeElement("h3", "", course.title);
-      const meta = makeElement(
-        "div",
-        "lesson-meta",
+      card.appendChild(makeElement("h3", "", course.title));
+      card.appendChild(makeElement(
+        "div", "lesson-meta",
         subjectLabel(course.subject) + " • " + formatDate(course.created_at)
-      );
+      ));
+      card.appendChild(makeElement("p", "", course.content.slice(0,160)));
 
-      const previewText = course.content.length > 160
-        ? course.content.slice(0, 160) + "..."
-        : course.content;
-
-      const preview = makeElement("p", "", previewText);
-      const openButton = makeElement("button", "", "Lire le cours");
-
-      openButton.type = "button";
-      openButton.addEventListener("click", () => {
-        showCourseReader(container, course, subjectFilter);
+      const button = makeElement("button", "", "Lire le cours");
+      button.addEventListener("click", () => {
+        container.textContent = "";
+        const back = makeElement("button", "back", "← Retour aux cours");
+        back.addEventListener("click", () => renderStudentCourses(container, subjectFilter));
+        const reader = makeElement("article", "reader");
+        reader.appendChild(makeElement("h2", "", course.title));
+        reader.appendChild(makeElement("div", "reader-content", course.content));
+        container.append(back, reader);
       });
 
-      card.append(title, meta, preview, openButton);
+      card.appendChild(button);
       list.appendChild(card);
     });
-
   } catch (error) {
-    list.textContent = "";
-    list.appendChild(
-      makeElement("p", "empty-state", "Impossible de charger les cours : " + error.message)
-    );
+    list.textContent = "Erreur : " + error.message;
   }
 }
 
 /* =====================================
-   LECTURE D'UN COURS
+   FICHES PDF ET PHOTOS
 ===================================== */
 
-function showCourseReader(container, course, subjectFilter) {
+function safeFileName(name) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .slice(0,100);
+}
+
+function isAllowedFile(file) {
+  return file &&
+    (file.type === "application/pdf" ||
+     ["image/jpeg","image/png","image/webp"].includes(file.type));
+}
+
+function renderFicheManager(container) {
   container.textContent = "";
 
-  const back = makeElement("button", "back", "← Retour aux cours");
-  back.type = "button";
-  back.addEventListener("click", () => {
-    renderStudentCourses(container, subjectFilter);
+  container.appendChild(makeElement(
+    "p", "", "Ajoute ici tes fiches de révision au format PDF ou image."
+  ));
+
+  const card = makeElement("div", "form-card");
+  card.appendChild(makeElement("h3", "", "📤 Envoyer une fiche"));
+
+  const form = document.createElement("form");
+  form.id = "ficheUploadForm";
+
+  const subjectLabelElement = makeElement("label", "", "Matière");
+  const subjectSelect = document.createElement("select");
+  subjectSelect.id = "ficheSubject";
+
+  Object.entries(subjects).forEach(([value,label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    subjectSelect.appendChild(option);
   });
 
-  const reader = makeElement("article", "reader");
-  const subject = makeElement("div", "lesson-meta", subjectLabel(course.subject));
-  const title = makeElement("h2", "", course.title);
-  const date = makeElement("div", "lesson-meta", "Publié le " + formatDate(course.created_at));
-  const content = makeElement("div", "reader-content", course.content);
+  const titleLabel = makeElement("label", "", "Nom de la fiche");
+  const titleInput = document.createElement("input");
+  titleInput.id = "ficheTitle";
+  titleInput.placeholder = "Exemple : Les temps en anglais";
+  titleInput.maxLength = 100;
+  titleInput.required = true;
 
-  reader.append(subject, title, date, content);
-  container.append(back, reader);
-  container.scrollIntoView({behavior:"smooth"});
+  const fileLabel = makeElement("label", "", "Choisir un PDF ou une photo");
+  const fileInput = document.createElement("input");
+  fileInput.id = "ficheFile";
+  fileInput.type = "file";
+  fileInput.accept = ".pdf,image/jpeg,image/png,image/webp";
+  fileInput.required = true;
+
+  const help = makeElement(
+    "p", "file-info",
+    "Formats acceptés : PDF, JPG, PNG et WebP. Taille maximale : 15 Mo."
+  );
+
+  const submit = makeElement("button", "", "Envoyer le document");
+  submit.type = "submit";
+  submit.id = "uploadFicheButton";
+  submit.style.background = "#167c75";
+
+  const message = makeElement("div", "message hidden");
+  message.id = "ficheUploadMessage";
+
+  form.append(
+    subjectLabelElement, subjectSelect,
+    titleLabel, titleInput,
+    fileLabel, fileInput, help, submit, message
+  );
+
+  card.appendChild(form);
+  container.appendChild(card);
+
+  container.appendChild(makeElement("h3", "", "📚 Documents déjà envoyés"));
+  const list = makeElement("div", "course-list");
+  list.id = "managerFicheList";
+  container.appendChild(list);
+
+  form.addEventListener("submit", uploadFiche);
+  loadFiches(list, true);
+}
+
+async function uploadFiche(e) {
+  e.preventDefault();
+
+  if (!isContentManager() || !currentSession) {
+    showMessage("ficheUploadMessage", "Tu n'as pas l'autorisation d'envoyer des documents.", false);
+    return;
+  }
+
+  const subject = document.getElementById("ficheSubject").value;
+  const title = document.getElementById("ficheTitle").value.trim();
+  const file = document.getElementById("ficheFile").files[0];
+  const button = document.getElementById("uploadFicheButton");
+
+  if (!title || !file) {
+    showMessage("ficheUploadMessage", "Ajoute un titre et choisis un fichier.", false);
+    return;
+  }
+
+  if (!isAllowedFile(file)) {
+    showMessage("ficheUploadMessage", "Format refusé. Choisis un PDF, JPG, PNG ou WebP.", false);
+    return;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+    showMessage("ficheUploadMessage", "Le fichier dépasse la limite de 15 Mo.", false);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours...";
+
+  try {
+    const extension = file.name.includes(".")
+      ? file.name.split(".").pop().toLowerCase()
+      : "pdf";
+
+    const safeTitle = safeFileName(title) || "fiche";
+    const path = subject + "/" + Date.now() + "-" + safeTitle + "." + extension;
+
+    const {error} = await supabaseClient.storage
+      .from(BUCKET)
+      .upload(path, file, {
+        cacheControl: "3600",
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+
+    document.getElementById("ficheUploadForm").reset();
+    showMessage("ficheUploadMessage", "Document envoyé avec succès !", true);
+
+    await loadFiches(document.getElementById("managerFicheList"), true);
+  } catch (error) {
+    showMessage(
+      "ficheUploadMessage",
+      "Échec de l'envoi : " + error.message,
+      false
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Envoyer le document";
+  }
+}
+
+async function loadFiches(container, managerView) {
+  if (!container) return;
+
+  container.textContent = "Chargement des documents...";
+
+  try {
+    container.textContent = "";
+    let total = 0;
+
+    for (const [subject, label] of Object.entries(subjects)) {
+      const {data, error} = await supabaseClient.storage
+        .from(BUCKET)
+        .list(subject, {
+          limit: 100,
+          sortBy: {column:"created_at",order:"desc"}
+        });
+
+      if (error) throw error;
+
+      const files = (data || []).filter(file => file.name && file.id);
+
+      if (!files.length) continue;
+
+      const heading = makeElement("h3", "", label);
+      heading.style.color = "#167c75";
+      heading.style.marginTop = "18px";
+      container.appendChild(heading);
+
+      for (const file of files) {
+        const path = subject + "/" + file.name;
+
+        const {data: signedData, error: signedError} =
+          await supabaseClient.storage
+            .from(BUCKET)
+            .createSignedUrl(path, 3600);
+
+        if (signedError) throw signedError;
+
+        const url = signedData.signedUrl;
+        const card = makeElement("article", "lesson-card");
+
+        const displayName = file.name.replace(/^\d+-/, "");
+        card.appendChild(makeElement("h3", "", displayName));
+        card.appendChild(makeElement(
+          "div", "lesson-meta", label + " • Document pédagogique"
+        ));
+
+        const isImage = /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+
+        if (isImage) {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = displayName;
+          img.className = "resource-image";
+          img.loading = "lazy";
+          card.appendChild(img);
+        } else if (/\.pdf$/i.test(file.name)) {
+          card.appendChild(makeElement(
+            "p", "", "📄 Document PDF disponible."
+          ));
+        }
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "resource-link";
+        link.textContent = isImage ? "Ouvrir la photo" : "Ouvrir le PDF";
+        card.appendChild(link);
+
+        container.appendChild(card);
+        total++;
+      }
+    }
+
+    if (total === 0) {
+      container.appendChild(makeElement(
+        "p", "empty-state", "Aucune fiche n'a encore été publiée."
+      ));
+    }
+  } catch (error) {
+    container.textContent = "";
+    container.appendChild(makeElement(
+      "p", "empty-state", "Impossible de charger les documents : " + error.message
+    ));
+  }
+}
+
+function renderStudentFiches(container) {
+  container.textContent = "";
+  container.appendChild(makeElement(
+    "p", "", "Voici les fiches et les photos publiées par l'équipe pédagogique."
+  ));
+
+  const list = makeElement("div", "course-list");
+  container.appendChild(list);
+  loadFiches(list, false);
 }
 
 /* =====================================
-   PAGES ET AUTORISATIONS
+   PAGES
 ===================================== */
 
 const pages = {
-  francais: {
-    roles:["student","admin","assistant"],
-    title:"📖 Formation Français",
-    subject:"francais"
-  },
-  anglais: {
-    roles:["student","admin","assistant"],
-    title:"🇬🇧 Formation Anglais",
-    subject:"anglais"
-  },
-  espagnol: {
-    roles:["student","admin","assistant"],
-    title:"🇪🇸 Formation Espagnol",
-    subject:"espagnol"
-  },
-  philosophie: {
-    roles:["student","admin","assistant"],
-    title:"📘 Formation Philosophie",
-    subject:"philosophie"
-  },
-  fiches: {
-    roles:["student","admin","assistant"],
-    title:"📚 Fiches de révision",
-    description:"La gestion des fiches PDF sera construite dans la prochaine étape."
-  },
-  exercices: {
-    roles:["student","admin","assistant"],
-    title:"✍️ Exercices",
-    description:"La gestion des exercices et des corrections sera construite dans la prochaine étape."
-  },
-  abonnement: {
-    roles:["student","admin"],
-    title:"💳 Mon abonnement",
-    description:"Les abonnements et les paiements seront ajoutés ultérieurement."
-  },
-  gestionCours: {
-    roles:["assistant","admin"],
-    title:"📘 Gestion des cours",
-    manager:true
-  },
-  gestionFiches: {
-    roles:["assistant","admin"],
-    title:"📚 Gestion des fiches",
-    description:"La gestion des fiches PDF sera ajoutée dans une prochaine étape."
-  },
-  gestionExercices: {
-    roles:["assistant","admin"],
-    title:"✍️ Gestion des exercices",
-    description:"La création des exercices et des corrections sera ajoutée dans une prochaine étape."
-  },
-  gestionEleves: {
-    roles:["assistant","admin"],
-    title:"👥 Suivi des élèves",
-    description:"Le suivi pédagogique des élèves sera ajouté dans une prochaine étape."
-  },
-  adminEleves: {
-    roles:["admin"],
-    title:"👥 Gestion des élèves",
-    description:"La gestion des comptes élèves sera ajoutée dans une prochaine étape."
-  },
-  adminAssistants: {
-    roles:["admin"],
-    title:"🧑‍🏫 Gestion des assistants",
-    description:"La gestion des comptes assistants sera ajoutée dans une prochaine étape."
-  },
-  adminContenus: {
-    roles:["admin"],
-    title:"📚 Gestion des contenus",
-    manager:true
-  },
-  adminAbonnements: {
-    roles:["admin"],
-    title:"💳 Gestion des abonnements",
-    description:"Cette fonctionnalité sera ajoutée ultérieurement."
-  },
-  adminPaiements: {
-    roles:["admin"],
-    title:"💰 Paiements Wave",
-    description:"Cette fonctionnalité sera ajoutée ultérieurement."
-  },
-  adminParametres: {
-    roles:["admin"],
-    title:"⚙️ Paramètres",
-    description:"Les paramètres de la plateforme seront ajoutés progressivement."
-  }
-};
+  francais:{roles:["student","admin","assistant"],title:"📖 Formation Français",subject:"francais"},
+  anglais:{roles:["student","admin","assistant"],title:"🇬🇧 Formation Anglais",subject:"anglais"},
+  espagnol:{roles:["student","admin","assistant"],title:"🇪🇸 Formation Espagnol",subject:"espagnol"},
+  philosophie:{roles:["student","admin","assistant"],title:"📘 Formation Philosophie",subject:"philosophie"},
 
-/* =====================================
-   OUVRIR UNE RUBRIQUE
-===================================== */
+  fiches:{roles:["student","admin","assistant"],title:"📚 Fiches de révision",ficheStudent:true},
+  exercices:{roles:["student","admin","assistant"],title:"✍️ Exercices",description:"La gestion des exercices sera ajoutée dans une prochaine étape."},
+  abonnement:{roles:["student","admin"],title:"💳 Mon abonnement",description:"Les abonnements et les paiements seront ajoutés ultérieurement."},
+
+  gestionCours:{roles:["assistant","admin"],title:"📘 Gestion des cours",manager:true},
+  gestionFiches:{roles:["assistant","admin"],title:"📚 Gestion des fiches",ficheManager:true},
+  gestionExercices:{roles:["assistant","admin"],title:"✍️ Gestion des exercices",description:"La création des exercices sera ajoutée dans une prochaine étape."},
+  gestionEleves:{roles:["assistant","admin"],title:"👥 Suivi des élèves",description:"Le suivi pédagogique sera ajouté dans une prochaine étape."},
+
+  adminEleves:{roles:["admin"],title:"👥 Gestion des élèves",description:"La gestion des comptes élèves sera ajoutée dans une prochaine étape."},
+  adminAssistants:{roles:["admin"],title:"🧑‍🏫 Gestion des assistants",description:"La gestion des comptes assistants sera ajoutée dans une prochaine étape."},
+  adminContenus:{roles:["admin"],title:"📚 Gestion des contenus",manager:true},
+  adminAbonnements:{roles:["admin"],title:"💳 Gestion des abonnements",description:"Cette fonctionnalité sera ajoutée ultérieurement."},
+  adminPaiements:{roles:["admin"],title:"💰 Paiements Wave",description:"Cette fonctionnalité sera ajoutée ultérieurement."},
+  adminParametres:{roles:["admin"],title:"⚙️ Paramètres",description:"Les paramètres seront ajoutés progressivement."}
+};
 
 async function openPage(key) {
   if (!currentSession || !currentProfile) return;
@@ -1051,10 +978,7 @@ async function openPage(key) {
     return;
   }
 
-  currentPageKey = key;
-
   document.getElementById("pageTitle").textContent = page.title;
-
   const description = document.getElementById("pageDescription");
   description.textContent = "";
 
@@ -1066,66 +990,49 @@ async function openPage(key) {
     renderCourseManager(description);
   } else if (page.subject) {
     await renderStudentCourses(description, page.subject);
-  } else if (key === "fiches" || key === "exercices") {
-    description.appendChild(makeElement("p", "", page.description));
-    description.appendChild(
-      makeElement("div", "notice", "Cette rubrique sera activée dans une prochaine étape.")
-    );
+  } else if (page.ficheManager) {
+    renderFicheManager(description);
+  } else if (page.ficheStudent) {
+    renderStudentFiches(description);
   } else {
-    description.appendChild(makeElement("p", "", page.description));
+    description.appendChild(makeElement("p", "", page.description || ""));
+    description.appendChild(makeElement(
+      "div", "notice", "Cette rubrique sera activée progressivement."
+    ));
   }
 
   contentPage.scrollIntoView({behavior:"smooth"});
 }
 
-/* =====================================
-   BOUTONS DES RUBRIQUES
-===================================== */
-
 document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    openPage(button.dataset.page);
-  });
+  button.addEventListener("click", () => openPage(button.dataset.page));
 });
 
-/* =====================================
-   RETOUR AU TABLEAU DE BORD
-===================================== */
-
-document.getElementById("backButton").addEventListener("click", function() {
+document.getElementById("backButton").addEventListener("click", () => {
   contentPage.classList.add("hidden");
   displayCorrectSpace();
 
-  const activeArea =
-    currentRole === "admin" ? adminArea :
-    currentRole === "assistant" ? assistantArea :
-    studentArea;
+  const activeArea = currentRole === "admin"
+    ? adminArea
+    : currentRole === "assistant"
+      ? assistantArea
+      : studentArea;
 
   activeArea.scrollIntoView({behavior:"smooth"});
 });
 
-/* =====================================
-   DECONNEXION
-===================================== */
+/* DÉCONNEXION */
 
 document.querySelectorAll("[data-logout]").forEach(button => {
   button.addEventListener("click", async function() {
     this.disabled = true;
 
     try {
-      const { error } = await supabaseClient.auth.signOut();
+      const {error} = await supabaseClient.auth.signOut();
       if (error) throw error;
-
       showLogin();
-
-      showMessage(
-        "loginMessage",
-        "Tu es déconnecté. À bientôt sur Cyrano B3 !",
-        true
-      );
-
+      showMessage("loginMessage", "Tu es déconnecté. À bientôt !", true);
       document.getElementById("connexion").scrollIntoView({behavior:"smooth"});
-
     } catch (error) {
       alert("Erreur de déconnexion : " + error.message);
     } finally {
@@ -1134,48 +1041,31 @@ document.querySelectorAll("[data-logout]").forEach(button => {
   });
 });
 
-/* =====================================
-   RESTAURATION DE SESSION
-===================================== */
+/* SESSION */
 
 async function checkSession() {
   try {
-    const { data, error } = await supabaseClient.auth.getSession();
+    const {data,error} = await supabaseClient.auth.getSession();
     if (error) throw error;
 
-    if (data.session) {
-      await loadUserProfile(data.session);
-    } else {
-      showLogin();
-    }
-
+    if (data.session) await loadUserProfile(data.session);
+    else showLogin();
   } catch (error) {
     showLogin();
     showMessage("loginMessage", "Erreur de session : " + error.message, false);
   }
 }
 
-/* =====================================
-   CHANGEMENTS DE SESSION
-===================================== */
-
 supabaseClient.auth.onAuthStateChange((event, session) => {
   setTimeout(() => {
-    if (session) {
-      loadUserProfile(session);
-    } else {
-      showLogin();
-    }
+    if (session) loadUserProfile(session);
+    else showLogin();
   }, 0);
 });
 
-/* =====================================
-   DEMARRAGE
-===================================== */
-
 checkSession();
-
 </script>
 </body>
 </html>
+
 
