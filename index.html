@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c65">
-<title>CYRANO B3 - Espace éducatif</title>
+<title>CYRANO B3 - Plateforme éducative</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,7 +18,7 @@ nav a{display:inline-block;margin:6px;color:#102c65;text-decoration:none;font-we
 .hero h2{font-size:28px;margin-bottom:12px}
 section{padding:30px 18px;text-align:center}
 section h2{margin-bottom:20px;color:#102c65}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:850px;margin:auto}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:900px;margin:auto}
 .course{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .course h3{color:#167c75;margin-bottom:10px}
 .price{background:#e5f5ee;padding:35px 20px}
@@ -27,11 +27,11 @@ section h2{margin-bottom:20px;color:#102c65}
 .login h3{color:#167c75;margin:15px 0}
 input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
 button,.btn{display:inline-block;background:#102c65;color:white;padding:13px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:not-allowed}
 .login form button{width:100%;margin-top:8px}
 .message{padding:12px;margin-top:12px;border-radius:7px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .hidden{display:none!important}
-.dashboard{max-width:950px;margin:25px auto;padding:22px;background:white;border-radius:14px;box-shadow:0 3px 12px #0001}
+.dashboard{max-width:1000px;margin:25px auto;padding:22px;background:white;border-radius:14px;box-shadow:0 3px 12px #0001}
 .welcome{background:linear-gradient(135deg,#102c65,#167c75);color:white;padding:28px;border-radius:12px;text-align:left;margin-bottom:25px}
 .welcome h2{color:#65d6a0;margin-bottom:12px}
 .welcome p{line-height:1.7}
@@ -41,13 +41,21 @@ button:disabled{opacity:.6}
 .menu button:hover{background:#e2f5eb}
 .menu strong{display:block;font-size:17px;margin-bottom:8px}
 .menu span{font-size:13px;font-weight:normal}
-.page-content{max-width:850px;margin:25px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:left;line-height:1.8}
+.page-content{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:left;line-height:1.8}
 .page-content h2{color:#167c75;margin:18px 0}
 .page-content p{margin-bottom:12px}
+.page-content ul{padding-left:24px;margin-bottom:15px}
 .back{background:#167c75;margin-bottom:20px}
+.logout{margin-top:25px;background:#b42318;width:100%}
+.notice{background:#fff7df;border-left:4px solid #d69e18;padding:14px;border-radius:7px;margin:15px 0;line-height:1.6}
+.role-label{display:inline-block;background:#e5f5ee;color:#166534;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:10px}
 footer{background:#102c65;color:white;text-align:center;padding:25px;margin-top:35px}
 footer p{margin-top:8px}
-@media(max-width:500px){.welcome{padding:20px}.dashboard{padding:15px}}
+@media(max-width:500px){
+ .welcome{padding:20px}
+ .dashboard{padding:15px}
+ .hero h2{font-size:24px}
+}
 </style>
 </head>
 
@@ -85,109 +93,121 @@ footer p{margin-top:8px}
 <h2>Notre abonnement</h2>
 <p>Accède à nos formations et fiches de révision.</p>
 <h3>1 000 FCFA / mois</h3>
-<p>Paiement prévu par Wave.</p>
+<p>Paiement par Wave : activation après confirmation du paiement.</p>
 </section>
 
 <section id="connexion">
 <h2>Espace utilisateur</h2>
 
 <div class="login">
-
 <div id="authForms">
 
 <h3>Créer un compte</h3>
-
 <form id="signupForm">
 <input type="text" id="signupName" placeholder="Nom complet" maxlength="100" autocomplete="name" required>
 <input type="email" id="signupEmail" placeholder="Adresse e-mail" autocomplete="email" required>
 <input type="password" id="signupPassword" placeholder="Mot de passe (6 caractères minimum)" minlength="6" autocomplete="new-password" required>
 <button type="submit" id="signupButton">Créer mon compte</button>
 </form>
-
 <div id="signupMessage" class="message hidden"></div>
 
 <hr style="margin:25px 0">
 
 <h3>Déjà inscrit ? Connexion</h3>
-
 <form id="loginForm">
 <input type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email" required>
 <input type="password" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password" required>
 <button type="submit" id="loginButton">Se connecter</button>
 </form>
-
 <div id="loginMessage" class="message hidden"></div>
 
 </div>
 </div>
 </section>
 
-<!-- TABLEAU DE BORD ELEVE -->
-
+<!-- ESPACE ELEVE -->
 <section id="studentArea" class="hidden">
-
 <div class="dashboard">
-
 <div class="welcome">
-<h2>Bienvenue sur CYRANO B3 ! 🎉</h2>
-<h3>Bienvenue, <span id="studentName">Élève</span> !</h3>
-<p>Nous sommes heureux de te compter parmi nos abonnés.</p>
-<p>Ton espace personnel de formation est maintenant disponible.</p>
+<h2>Bienvenue sur CYRANO B3 ! 🎓</h2>
+<h3>Bonjour, <span id="studentName">Élève</span> !</h3>
+<p>Retrouve ici tes formations et tes outils de révision.</p>
+<span class="role-label">ESPACE ÉLÈVE</span>
 </div>
 
 <h2 class="dashboard-title">🎓 TON ESPACE ÉLÈVE</h2>
-<p style="text-align:left;margin-bottom:20px">Choisis une rubrique pour accéder à tes formations et à tes outils de révision.</p>
-
 <div class="menu">
-
-<button onclick="openPage('francais')">
-<strong>📖 Français</strong>
-<span>Cours, grammaire et orthographe</span>
-</button>
-
-<button onclick="openPage('anglais')">
-<strong>🇬🇧 Anglais</strong>
-<span>Leçons, vocabulaire et exercices</span>
-</button>
-
-<button onclick="openPage('espagnol')">
-<strong>🇪🇸 Espagnol</strong>
-<span>Conjugaison et apprentissage</span>
-</button>
-
-<button onclick="openPage('philosophie')">
-<strong>📘 Philosophie</strong>
-<span>Dissertations, citations et méthodes</span>
-</button>
-
-<button onclick="openPage('fiches')">
-<strong>📚 Fiches de révision</strong>
-<span>Retrouver tes documents</span>
-</button>
-
-<button onclick="openPage('exercices')">
-<strong>✍️ Exercices</strong>
-<span>Tester tes connaissances</span>
-</button>
-
-<button onclick="openPage('abonnementEleve')">
-<strong>💳 Mon abonnement</strong>
-<span>Consulter ton accès et ton abonnement</span>
-</button>
-
+<button data-page="francais"><strong>📖 Français</strong><span>Cours, grammaire et orthographe</span></button>
+<button data-page="anglais"><strong>🇬🇧 Anglais</strong><span>Leçons, vocabulaire et exercices</span></button>
+<button data-page="espagnol"><strong>🇪🇸 Espagnol</strong><span>Conjugaison et apprentissage</span></button>
+<button data-page="philosophie"><strong>📘 Philosophie</strong><span>Dissertations, citations et méthodes</span></button>
+<button data-page="fiches"><strong>📚 Fiches de révision</strong><span>Retrouver tes documents</span></button>
+<button data-page="exercices"><strong>✍️ Exercices</strong><span>Tester tes connaissances</span></button>
+<button data-page="abonnement"><strong>💳 Mon abonnement</strong><span>Consulter ton abonnement</span></button>
 </div>
-
-<button id="logoutButton" style="margin-top:25px;background:#b42318;width:100%">Se déconnecter</button>
-
+<button class="logout" data-logout>Se déconnecter</button>
 </div>
 </section>
 
-<!-- PAGES DES RUBRIQUES -->
+<!-- ESPACE ASSISTANT -->
+<section id="assistantArea" class="hidden">
+<div class="dashboard">
+<div class="welcome">
+<h2>ESPACE ASSISTANT 🧑‍🏫</h2>
+<h3>Bienvenue, <span id="assistantName">Assistant</span> !</h3>
+<p>Gère les contenus pédagogiques et accompagne les élèves de Cyrano B3.</p>
+<span class="role-label">COMPTE ASSISTANT</span>
+</div>
 
+<h2 class="dashboard-title">🛠️ GESTION PÉDAGOGIQUE</h2>
+<div class="menu">
+<button data-page="gestionCours"><strong>📘 Gestion des cours</strong><span>Préparer et organiser les leçons</span></button>
+<button data-page="gestionFiches"><strong>📚 Gestion des fiches</strong><span>Ajouter et organiser les fiches PDF</span></button>
+<button data-page="gestionExercices"><strong>✍️ Gestion des exercices</strong><span>Préparer les exercices et corrections</span></button>
+<button data-page="gestionEleves"><strong>👥 Suivi des élèves</strong><span>Consulter les informations autorisées</span></button>
+</div>
+
+<div class="notice">
+<strong>Limites de ton compte :</strong>
+Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les paramètres administrateur.
+</div>
+<button class="logout" data-logout>Se déconnecter</button>
+</div>
+</section>
+
+<!-- ESPACE ADMINISTRATEUR -->
+<section id="adminArea" class="hidden">
+<div class="dashboard">
+<div class="welcome">
+<h2>ESPACE ADMINISTRATEUR 👑</h2>
+<h3>Bienvenue, <span id="adminName">Administrateur</span> !</h3>
+<p>Voici ton espace de contrôle général de la plateforme Cyrano B3.</p>
+<span class="role-label">ADMINISTRATEUR PRINCIPAL</span>
+</div>
+
+<h2 class="dashboard-title">⚙️ ADMINISTRATION GÉNÉRALE</h2>
+<div class="menu">
+<button data-page="adminEleves"><strong>👥 Gestion des élèves</strong><span>Consulter et gérer les comptes</span></button>
+<button data-page="adminAssistants"><strong>🧑‍🏫 Gestion des assistants</strong><span>Gérer les accès des assistants</span></button>
+<button data-page="adminContenus"><strong>📚 Gestion des contenus</strong><span>Organiser les formations et documents</span></button>
+<button data-page="adminAbonnements"><strong>💳 Abonnements</strong><span>Consulter les abonnements</span></button>
+<button data-page="adminPaiements"><strong>💰 Paiements Wave</strong><span>Suivre les paiements confirmés</span></button>
+<button data-page="adminParametres"><strong>⚙️ Paramètres</strong><span>Configuration de la plateforme</span></button>
+</div>
+
+<div class="notice">
+<strong>Contrôle administrateur :</strong>
+Les fonctions de gestion sensibles seront reliées à Supabase avec des autorisations réservées à ton compte.
+</div>
+<button class="logout" data-logout>Se déconnecter</button>
+</div>
+</section>
+
+<!-- PAGE DE CONTENU -->
 <section id="contentPage" class="hidden">
 <div class="page-content">
-<button class="back" onclick="backToDashboard()">← Retour à mon espace</button>
-<h2 id="pageTitle">Ma formation</h2>
+<button class="back" id="backButton">← Retour à mon espace</button>
+<h2 id="pageTitle">Ma rubrique</h2>
 <div id="pageDescription"></div>
 </div>
 </section>
@@ -201,232 +221,495 @@ footer p{margin-top:8px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* =====================================
+   CONFIGURATION SUPABASE
+===================================== */
+
 const SUPABASE_URL = "https://mvdroggateyyxpgcfsyb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
 
 const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
+
+/* =====================================
+   ELEMENTS ET VARIABLES
+===================================== */
 
 const authForms = document.getElementById("authForms");
 const studentArea = document.getElementById("studentArea");
+const assistantArea = document.getElementById("assistantArea");
+const adminArea = document.getElementById("adminArea");
 const contentPage = document.getElementById("contentPage");
 
 let currentSession = null;
+let currentProfile = null;
+let currentRole = null;
+let profileLoading = false;
+
+/* =====================================
+   MESSAGES
+===================================== */
 
 function showMessage(id, message, success) {
-const el = document.getElementById(id);
-el.textContent = message;
-el.classList.remove("hidden");
-el.style.background = success ? "#e5f5ee" : "#fde8e8";
-el.style.color = success ? "#166534" : "#991b1b";
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.classList.remove("hidden");
+  element.style.background = success ? "#e5f5ee" : "#fde8e8";
+  element.style.color = success ? "#166534" : "#991b1b";
 }
 
 function hideMessage(id) {
-document.getElementById(id).classList.add("hidden");
+  document.getElementById(id).classList.add("hidden");
 }
 
 function loading(id, active, original) {
-const btn = document.getElementById(id);
-btn.disabled = active;
-btn.textContent = active ? "Patientez..." : original;
+  const button = document.getElementById(id);
+  button.disabled = active;
+  button.textContent = active ? "Patientez..." : original;
 }
 
-// AFFICHER LE TABLEAU DE BORD
+/* =====================================
+   AFFICHAGE DES ESPACES
+===================================== */
 
-function updateStudentArea(session) {
-currentSession = session;
-
-contentPage.classList.add("hidden");
-
-if (!session || !session.user) {
-studentArea.classList.add("hidden");
-authForms.classList.remove("hidden");
-return;
+function hideAllSpaces() {
+  studentArea.classList.add("hidden");
+  assistantArea.classList.add("hidden");
+  adminArea.classList.add("hidden");
+  contentPage.classList.add("hidden");
 }
 
-const user = session.user;
-const name = user.user_metadata?.full_name || user.email || "Élève";
+function showLogin() {
+  currentSession = null;
+  currentProfile = null;
+  currentRole = null;
 
-document.getElementById("studentName").textContent = name;
-
-authForms.classList.add("hidden");
-studentArea.classList.remove("hidden");
+  hideAllSpaces();
+  authForms.classList.remove("hidden");
 }
 
-// INSCRIPTION
+function displayCorrectSpace() {
+  hideAllSpaces();
+
+  if (!currentSession || !currentProfile) {
+    authForms.classList.remove("hidden");
+    return;
+  }
+
+  authForms.classList.add("hidden");
+
+  const fullName =
+    currentProfile.full_name ||
+    currentSession.user.email ||
+    "Utilisateur";
+
+  if (currentRole === "admin") {
+    document.getElementById("adminName").textContent = fullName;
+    adminArea.classList.remove("hidden");
+  } else if (currentRole === "assistant") {
+    document.getElementById("assistantName").textContent = fullName;
+    assistantArea.classList.remove("hidden");
+  } else if (currentRole === "student") {
+    document.getElementById("studentName").textContent = fullName;
+    studentArea.classList.remove("hidden");
+  } else {
+    authForms.classList.remove("hidden");
+    showMessage(
+      "loginMessage",
+      "Le rôle de ton compte n'est pas reconnu. Contacte l'administrateur.",
+      false
+    );
+  }
+}
+
+/* =====================================
+   CHARGER LE PROFIL ET LE ROLE
+===================================== */
+
+async function loadUserProfile(session) {
+  if (!session || !session.user) {
+    showLogin();
+    return;
+  }
+
+  currentSession = session;
+  profileLoading = true;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("id, full_name, role")
+      .eq("id", session.user.id)
+      .single();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error("Aucun profil trouvé pour ce compte.");
+    }
+
+    currentProfile = data;
+    currentRole = data.role;
+
+    displayCorrectSpace();
+
+  } catch (error) {
+    hideAllSpaces();
+    authForms.classList.remove("hidden");
+
+    showMessage(
+      "loginMessage",
+      "Impossible de charger ton profil : " + error.message,
+      false
+    );
+  } finally {
+    profileLoading = false;
+  }
+}
+
+/* =====================================
+   INSCRIPTION
+===================================== */
 
 document.getElementById("signupForm").addEventListener("submit", async function(e) {
-e.preventDefault();
-hideMessage("signupMessage");
+  e.preventDefault();
+  hideMessage("signupMessage");
 
-const name = document.getElementById("signupName").value.trim();
-const email = document.getElementById("signupEmail").value.trim();
-const password = document.getElementById("signupPassword").value;
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
 
-loading("signupButton", true, "Créer mon compte");
+  loading("signupButton", true, "Créer mon compte");
 
-try {
-const {data, error} = await supabaseClient.auth.signUp({
-email,
-password,
-options: {
-data: {full_name: name}
-}
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    this.reset();
+
+    if (data.session) {
+      await loadUserProfile(data.session);
+
+      showMessage(
+        "signupMessage",
+        "Ton compte a été créé. Bienvenue sur Cyrano B3 !",
+        true
+      );
+    } else {
+      showMessage(
+        "signupMessage",
+        "Inscription enregistrée ! Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.",
+        true
+      );
+    }
+
+  } catch (error) {
+    showMessage(
+      "signupMessage",
+      "Erreur lors de l'inscription : " + error.message,
+      false
+    );
+  } finally {
+    loading("signupButton", false, "Créer mon compte");
+  }
 });
 
-if (error) throw error;
-
-this.reset();
-
-if (data.session) {
-updateStudentArea(data.session);
-showMessage("signupMessage", "Compte créé avec succès ! Bienvenue sur Cyrano B3.", true);
-} else {
-showMessage("signupMessage", "Inscription enregistrée ! Confirme ton adresse e-mail depuis ta boîte de réception. Tu pourras ensuite te connecter pour accéder à ton espace élève.", true);
-}
-
-} catch(error) {
-showMessage("signupMessage", "Erreur lors de l'inscription : " + error.message, false);
-} finally {
-loading("signupButton", false, "Créer mon compte");
-}
-});
-
-// CONNEXION
+/* =====================================
+   CONNEXION
+===================================== */
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
-e.preventDefault();
-hideMessage("loginMessage");
+  e.preventDefault();
+  hideMessage("loginMessage");
 
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("loginPassword").value;
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-loading("loginButton", true, "Se connecter");
+  loading("loginButton", true, "Se connecter");
 
-try {
-const {data, error} = await supabaseClient.auth.signInWithPassword({
-email,
-password
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    this.reset();
+
+    await loadUserProfile(data.session);
+
+    if (currentProfile) {
+      document.getElementById("connexion").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+  } catch (error) {
+    showMessage(
+      "loginMessage",
+      "Erreur de connexion : " + error.message,
+      false
+    );
+  } finally {
+    loading("loginButton", false, "Se connecter");
+  }
 });
 
-if (error) throw error;
-
-this.reset();
-updateStudentArea(data.session);
-
-document.getElementById("studentArea").scrollIntoView({behavior:"smooth"});
-
-} catch(error) {
-showMessage("loginMessage", "Erreur de connexion : " + error.message, false);
-} finally {
-loading("loginButton", false, "Se connecter");
-}
-});
-
-// CONTENU DES RUBRIQUES
+/* =====================================
+   CONTENU DES RUBRIQUES
+===================================== */
 
 const pages = {
-francais: {
-title:"📖 Formation Français",
-description:"<p>Bienvenue dans ton espace de français.</p><p>Tu pourras y retrouver :</p><ul><li>Grammaire et conjugaison</li><li>Orthographe et accords</li><li>Construction des phrases</li><li>Lecture méthodique</li><li>Expression écrite</li></ul><p>Les leçons et exercices seront ajoutés progressivement.</p>"
-},
-anglais: {
-title:"🇬🇧 Formation Anglais",
-description:"<p>Bienvenue dans ton espace d'anglais.</p><ul><li>Vocabulaire</li><li>Grammaire</li><li>Conjugaison</li><li>Expression orale</li><li>Exercices pratiques</li></ul><p>Les leçons seront ajoutées progressivement.</p>"
-},
-espagnol: {
-title:"🇪🇸 Formation Espagnol",
-description:"<p>Bienvenue dans ton espace d'espagnol.</p><ul><li>Vocabulaire</li><li>Conjugaison</li><li>Grammaire</li><li>Compréhension</li><li>Exercices pratiques</li></ul><p>Les leçons seront ajoutées progressivement.</p>"
-},
-philosophie: {
-title:"📘 Formation Philosophie",
-description:"<p>Bienvenue dans ton espace de philosophie.</p><ul><li>Notions philosophiques</li><li>Dissertations</li><li>Arguments et exemples</li><li>Citations et auteurs</li><li>Méthodologie</li></ul><p>Les cours seront ajoutés progressivement.</p>"
-},
-fiches: {
-title:"📚 Fiches de révision",
-description:"<p>Retrouve ici tes fiches de révision.</p><p>Les documents téléchargeables seront ajoutés dans cet espace.</p>"
-},
-exercices: {
-title:"✍️ Mes exercices",
-description:"<p>Bienvenue dans ton espace d'entraînement.</p><p>Des exercices et leurs corrections seront ajoutés progressivement pour t'aider à progresser.</p>"
-},
-abonnementEleve: {
-title:"💳 Mon abonnement",
-description:"<p>Tarif de l'abonnement : <strong>1 000 FCFA par mois</strong>.</p><p>Mode de paiement prévu : Wave.</p><p>Le système de paiement et de validation des abonnements sera activé dans une prochaine étape.</p><p>Cette page ne confirme pas encore un paiement.</p>"
-}
+  francais: {
+    roles: ["student", "admin", "assistant"],
+    title: "📖 Formation Français",
+    description: "Bienvenue dans ton espace de français. Tu retrouveras ici les cours de grammaire, d'orthographe, de conjugaison, de lecture méthodique et d'expression écrite."
+  },
+  anglais: {
+    roles: ["student", "admin", "assistant"],
+    title: "🇬🇧 Formation Anglais",
+    description: "Retrouve ici les leçons de vocabulaire, grammaire, conjugaison, compréhension et expression orale."
+  },
+  espagnol: {
+    roles: ["student", "admin", "assistant"],
+    title: "🇪🇸 Formation Espagnol",
+    description: "Retrouve ici les cours de vocabulaire, conjugaison, grammaire et compréhension."
+  },
+  philosophie: {
+    roles: ["student", "admin", "assistant"],
+    title: "📘 Formation Philosophie",
+    description: "Retrouve ici les notions philosophiques, les dissertations, les citations, les auteurs et les méthodes."
+  },
+  fiches: {
+    roles: ["student", "admin", "assistant"],
+    title: "📚 Fiches de révision",
+    description: "Cet espace accueillera les fiches PDF publiées sur Cyrano B3. Les documents seront disponibles après la connexion du système de fichiers sécurisé."
+  },
+  exercices: {
+    roles: ["student", "admin", "assistant"],
+    title: "✍️ Exercices",
+    description: "Cet espace accueillera les exercices et leurs corrections pour t'aider à progresser."
+  },
+  abonnement: {
+    roles: ["student", "admin"],
+    title: "💳 Mon abonnement",
+    description: "Le tarif de l'abonnement est de 1 000 FCFA par mois. Le paiement est prévu par Wave. Ton abonnement ne sera activé qu'après confirmation réelle du paiement."
+  },
+
+  gestionCours: {
+    roles: ["assistant", "admin"],
+    title: "📘 Gestion des cours",
+    description: "Espace destiné à la préparation et à la publication des cours. Le formulaire de publication sera raccordé à la base de données dans la prochaine étape."
+  },
+  gestionFiches: {
+    roles: ["assistant", "admin"],
+    title: "📚 Gestion des fiches",
+    description: "Espace destiné à l'ajout et à l'organisation des fiches PDF. Le stockage sécurisé sera raccordé avant la publication des documents."
+  },
+  gestionExercices: {
+    roles: ["assistant", "admin"],
+    title: "✍️ Gestion des exercices",
+    description: "Espace destiné à la création des exercices et à l'ajout de leurs corrections."
+  },
+  gestionEleves: {
+    roles: ["assistant", "admin"],
+    title: "👥 Suivi des élèves",
+    description: "Espace de suivi pédagogique des élèves. Les données accessibles à l'assistant seront limitées aux informations nécessaires à son travail."
+  },
+
+  adminEleves: {
+    roles: ["admin"],
+    title: "👥 Gestion des élèves",
+    description: "Espace réservé à l'administrateur pour consulter et gérer les comptes élèves."
+  },
+  adminAssistants: {
+    roles: ["admin"],
+    title: "🧑‍🏫 Gestion des assistants",
+    description: "Espace réservé à l'administrateur pour attribuer et retirer les rôles des assistants."
+  },
+  adminContenus: {
+    roles: ["admin"],
+    title: "📚 Gestion des contenus",
+    description: "Espace de contrôle des cours, fiches de révision et exercices publiés sur Cyrano B3."
+  },
+  adminAbonnements: {
+    roles: ["admin"],
+    title: "💳 Gestion des abonnements",
+    description: "Espace réservé à l'administrateur pour consulter les abonnements, leurs dates de début et d'expiration."
+  },
+  adminPaiements: {
+    roles: ["admin"],
+    title: "💰 Paiements Wave",
+    description: "Espace réservé à l'administrateur pour suivre les paiements Wave confirmés. Aucun paiement ne doit être validé manuellement par une simple déclaration de l'élève."
+  },
+  adminParametres: {
+    roles: ["admin"],
+    title: "⚙️ Paramètres",
+    description: "Espace réservé à l'administrateur pour les paramètres généraux de la plateforme."
+  }
 };
 
-// OUVRIR UNE RUBRIQUE
+/* =====================================
+   OUVRIR UNE RUBRIQUE
+===================================== */
 
 function openPage(key) {
-if (!currentSession) return;
+  if (!currentSession || !currentProfile) return;
 
-const page = pages[key];
-if (!page) return;
+  const page = pages[key];
+  if (!page) return;
 
-document.getElementById("pageTitle").textContent = page.title;
-document.getElementById("pageDescription").innerHTML = page.description;
+  if (!page.roles.includes(currentRole)) {
+    alert("Tu n'as pas l'autorisation d'accéder à cette rubrique.");
+    return;
+  }
 
-studentArea.classList.add("hidden");
-contentPage.classList.remove("hidden");
+  document.getElementById("pageTitle").textContent = page.title;
 
-contentPage.scrollIntoView({behavior:"smooth"});
+  const description = document.getElementById("pageDescription");
+  description.textContent = "";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = page.description;
+  description.appendChild(paragraph);
+
+  if (
+    key.startsWith("gestion") ||
+    key.startsWith("admin")
+  ) {
+    const notice = document.createElement("div");
+    notice.className = "notice";
+    notice.textContent =
+      "Module en préparation : il sera connecté à Supabase après la mise en place des tables et des règles de sécurité.";
+    description.appendChild(notice);
+  }
+
+  authForms.classList.add("hidden");
+  hideAllSpaces();
+  contentPage.classList.remove("hidden");
+
+  contentPage.scrollIntoView({ behavior: "smooth" });
 }
 
-// RETOUR AU TABLEAU DE BORD
+/* =====================================
+   BOUTONS DES RUBRIQUES
+===================================== */
 
-function backToDashboard() {
-contentPage.classList.add("hidden");
-studentArea.classList.remove("hidden");
-studentArea.scrollIntoView({behavior:"smooth"});
-}
-
-// DECONNEXION
-
-document.getElementById("logoutButton").addEventListener("click", async function() {
-this.disabled = true;
-
-try {
-const {error} = await supabaseClient.auth.signOut();
-if (error) throw error;
-
-updateStudentArea(null);
-showMessage("loginMessage", "Tu es déconnecté. À bientôt sur Cyrano B3 !", true);
-
-document.getElementById("connexion").scrollIntoView({behavior:"smooth"});
-
-} catch(error) {
-alert("Erreur de déconnexion : " + error.message);
-} finally {
-this.disabled = false;
-}
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    openPage(button.dataset.page);
+  });
 });
 
-// RESTAURATION DE SESSION
+/* =====================================
+   RETOUR AU BON TABLEAU DE BORD
+===================================== */
+
+document.getElementById("backButton").addEventListener("click", function() {
+  contentPage.classList.add("hidden");
+  displayCorrectSpace();
+
+  const activeArea =
+    currentRole === "admin" ? adminArea :
+    currentRole === "assistant" ? assistantArea :
+    studentArea;
+
+  activeArea.scrollIntoView({ behavior: "smooth" });
+});
+
+/* =====================================
+   DECONNEXION
+===================================== */
+
+document.querySelectorAll("[data-logout]").forEach(button => {
+  button.addEventListener("click", async function() {
+    this.disabled = true;
+
+    try {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+
+      showLogin();
+
+      showMessage(
+        "loginMessage",
+        "Tu es déconnecté. À bientôt sur Cyrano B3 !",
+        true
+      );
+
+      document.getElementById("connexion").scrollIntoView({
+        behavior: "smooth"
+      });
+
+    } catch (error) {
+      alert("Erreur de déconnexion : " + error.message);
+    } finally {
+      this.disabled = false;
+    }
+  });
+});
+
+/* =====================================
+   RESTAURATION DE SESSION
+===================================== */
 
 async function checkSession() {
-try {
-const {data, error} = await supabaseClient.auth.getSession();
-if (error) throw error;
-updateStudentArea(data.session);
-} catch(error) {
-showMessage("loginMessage", "Erreur de session : " + error.message, false);
-}
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadUserProfile(data.session);
+    } else {
+      showLogin();
+    }
+
+  } catch (error) {
+    showLogin();
+
+    showMessage(
+      "loginMessage",
+      "Erreur de session : " + error.message,
+      false
+    );
+  }
 }
 
-// ECOUTER LES CHANGEMENTS DE SESSION
+/* =====================================
+   CHANGEMENTS DE SESSION
+===================================== */
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
-updateStudentArea(session);
+  // On lance le chargement du profil après le retour du callback.
+  setTimeout(() => {
+    if (session) {
+      loadUserProfile(session);
+    } else {
+      showLogin();
+    }
+  }, 0);
 });
 
-// DEMARRAGE
+/* =====================================
+   DEMARRAGE
+===================================== */
 
 checkSession();
 
 </script>
-
 </body>
 </html>
+
