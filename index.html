@@ -6,1066 +6,417 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c65">
 <title>CYRANO B3 - Plateforme éducative</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{
+ --blue:#102c65;--blue2:#183d80;--green:#65d6a0;
+ --bg:#f3f6fb;--white:#fff;--text:#172554;--muted:#718096;
+ --border:#e7edf5;--red:#dc5555
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172554}
-header{background:#102c65;color:white;text-align:center;padding:22px}
-header h1{color:#65d6a0;font-size:30px}
-nav{background:white;padding:14px;text-align:center}
-nav a{display:inline-block;margin:6px;color:#102c65;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(135deg,#102c65,#167c75);color:white;text-align:center;padding:45px 18px}
-.hero h2{font-size:28px;margin-bottom:12px}
-section{padding:30px 18px;text-align:center}
-section h2{margin-bottom:20px;color:#102c65}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:900px;margin:auto}
-.course{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.course h3{color:#167c75;margin-bottom:10px}
-.price{background:#e5f5ee;padding:35px 20px}
-.price h3{font-size:28px;color:#167c75;margin:15px}
-.login{background:white;max-width:450px;margin:25px auto;padding:24px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.login h3{color:#167c75;margin:15px 0}
-input,select,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px;font-family:Arial,sans-serif}
-input[type=file]{background:white}
-textarea{min-height:180px;resize:vertical;line-height:1.6}
-button,.btn{display:inline-block;background:#102c65;color:white;padding:13px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
-button:disabled{opacity:.6;cursor:not-allowed}
-.login form button{width:100%;margin-top:8px}
-.message{padding:12px;margin-top:12px;border-radius:7px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.dashboard{max-width:1000px;margin:25px auto;padding:22px;background:white;border-radius:14px;box-shadow:0 3px 12px #0001}
-.welcome{background:linear-gradient(135deg,#102c65,#167c75);color:white;padding:28px;border-radius:12px;text-align:left;margin-bottom:25px}
-.welcome h2{color:#65d6a0;margin-bottom:12px}
-.welcome p{line-height:1.7}
-.dashboard-title{text-align:left;color:#102c65;margin:22px 0 15px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.menu button{background:#f0f5fc;color:#102c65;text-align:left;padding:20px;border:1px solid #e1e8f0;min-height:105px}
-.menu button:hover{background:#e2f5eb}
-.menu strong{display:block;font-size:17px;margin-bottom:8px}
-.menu span{font-size:13px;font-weight:normal}
-.page-content{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:left;line-height:1.8}
-.page-content h2{color:#167c75;margin:18px 0}
-.page-content p{margin-bottom:12px}
-.page-content ul{padding-left:24px;margin-bottom:15px}
-.back{background:#167c75;margin-bottom:20px}
-.logout{margin-top:25px;background:#b42318;width:100%}
-.notice{background:#fff7df;border-left:4px solid #d69e18;padding:14px;border-radius:7px;margin:15px 0;line-height:1.6}
-.role-label{display:inline-block;background:#e5f5ee;color:#166534;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:10px}
-footer{background:#102c65;color:white;text-align:center;padding:25px;margin-top:35px}
-footer p{margin-top:8px}
-.form-card{background:#f8fafc;border:1px solid #e1e8f0;padding:18px;border-radius:12px;margin:18px 0}
-.form-card label{display:block;font-weight:bold;color:#102c65;margin-top:10px}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.form-actions button{flex:1;min-width:130px}
-.secondary{background:#64748b}
-.course-list{display:grid;gap:14px;margin-top:20px}
-.lesson-card{background:#fff;border:1px solid #e1e8f0;border-radius:12px;padding:18px}
-.lesson-card h3{color:#167c75;margin-bottom:8px}
-.lesson-card p{white-space:pre-wrap;overflow-wrap:anywhere}
-.lesson-meta{font-size:12px;color:#64748b;margin-bottom:10px}
-.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.lesson-actions button{padding:9px 13px;font-size:13px}
-.danger{background:#b42318}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin:5px 0}
-.status.published{background:#dcfce7;color:#166534}
-.status.draft{background:#fef3c7;color:#92400e}
-.empty-state{padding:25px;background:#f8fafc;border-radius:10px;text-align:center;color:#64748b}
-.reader{background:#fff;border:1px solid #e1e8f0;border-radius:12px;padding:20px;margin-top:18px}
-.reader-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin-top:18px}
-.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}
-.filter-row select{flex:1;min-width:180px}
-.resource-image{display:block;max-width:100%;max-height:450px;object-fit:contain;margin:15px auto;border-radius:8px}
-.resource-link{display:inline-block;margin-top:10px;background:#167c75;color:white;padding:10px 14px;border-radius:7px;text-decoration:none;font-weight:bold}
-.file-info{font-size:13px;color:#64748b;margin-top:8px}
-@media(max-width:500px){
- .welcome{padding:20px}
- .dashboard{padding:15px}
- .hero h2{font-size:24px}
- .page-content{padding:17px}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:white;padding:30px;border-radius:20px;width:100%;max-width:420px;box-shadow:0 10px 40px #102c6515}
+.logo{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:1px}
+.logo span{color:#31b981}
+.subtitle{color:var(--muted);margin:10px 0 25px;line-height:1.5}
+.field{margin:14px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;outline:none;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:#65d6a0}
+.btn{padding:12px 16px;border-radius:10px;font-weight:bold}
+.primary{background:var(--blue);color:white}
+.green{background:var(--green);color:#102c45}
+.light{background:#edf2f8;color:var(--blue)}
+.danger{background:#fff0f0;color:var(--red)}
+.full{width:100%}
+.auth-switch{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
+.auth-switch a{color:var(--blue);font-weight:bold;cursor:pointer}
+#app{display:none;min-height:100vh}
+.sidebar{width:250px;background:var(--blue);color:white;position:fixed;inset:0 auto 0 0;padding:24px 16px;display:flex;flex-direction:column;z-index:20}
+.sidebar .logo{color:white;padding:0 10px 30px}
+.sidebar .logo span{color:var(--green)}
+.menu-label{font-size:10px;color:#9eb1d1;font-weight:bold;letter-spacing:1.5px;padding:15px 12px 8px}
+.nav{display:flex;align-items:center;gap:12px;padding:13px 14px;color:#dce6f7;border-radius:10px;margin:3px 0;text-align:left;background:transparent;width:100%;font-size:14px}
+.nav:hover,.nav.active{background:#ffffff1b;color:white}
+.nav.active{border-left:3px solid var(--green)}
+.nav .ico{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.profile-mini{display:flex;gap:10px;align-items:center;padding:15px 8px;border-top:1px solid #ffffff25}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.profile-mini small{display:block;color:#b8c8df;margin-top:4px}
+.main{margin-left:250px;padding:28px 32px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:15px}
+.topbar h2{font-size:23px}
+.top-right{display:flex;align-items:center;gap:12px}
+.tag{background:#e6f8ef;color:#168354;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.mobile-menu{display:none;background:var(--blue);color:white;padding:10px 13px;border-radius:9px}
+.welcome{background:linear-gradient(110deg,#102c65,#234b91);color:white;border-radius:18px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px;overflow:hidden}
+.welcome h1{font-size:25px;margin-bottom:10px}
+.welcome p{color:#d4e0f5;line-height:1.5}
+.welcome .welcome-mark{font-size:60px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.stat,.panel,.subject-card{background:white;border:1px solid var(--border);border-radius:15px;padding:19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.stat-icon{background:#eaf8f1;padding:10px;border-radius:10px}
+.stat strong{display:block;font-size:26px;margin-top:13px}
+.stat small{color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.panel h3{font-size:17px;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.panel-head h3{margin:0}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject-card{padding:16px;display:flex;gap:12px;align-items:center}
+.subject-icon{width:43px;height:43px;border-radius:12px;background:#edf4ff;display:grid;place-items:center;font-size:21px}
+.subject-card b{font-size:14px}
+.subject-card small{display:block;color:var(--muted);margin-top:5px}
+.course-item,.file-item,.user-item{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.course-item:last-child,.file-item:last-child,.user-item:last-child{border-bottom:0}
+.course-item small,.file-item small,.user-item small{display:block;color:var(--muted);margin-top:5px}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:23px;margin-bottom:8px}
+.section-desc{color:var(--muted);margin-bottom:22px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field{margin:5px 0}
+.form-grid .wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list-box{background:white;border:1px solid var(--border);border-radius:15px;padding:20px;margin-top:18px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:14px}
+.notice{padding:13px;border-radius:10px;background:#edf4ff;color:#244577;margin:12px 0;font-size:13px;line-height:1.5}
+.error{color:#b42323;background:#fff0f0;padding:12px;border-radius:9px;margin:10px 0;font-size:13px}
+.success{color:#16754b;background:#e9f9f0;padding:12px;border-radius:9px;margin:10px 0;font-size:13px}
+.price{font-size:30px;font-weight:900;color:var(--blue);margin:15px 0}
+.price span{font-size:14px;color:var(--muted);font-weight:normal}
+.progress{height:8px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress span{display:block;width:0;height:100%;background:var(--green)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;padding:18px 14px}
+ .mobile-menu{display:block}
+ .topbar h2{font-size:18px}
+ .welcome{padding:22px}
+ .welcome h1{font-size:21px}
+ .welcome-mark{display:none}
+ .stats{gap:10px}
+ .stat{padding:14px}
+ .stat strong{font-size:22px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .wide{grid-column:auto}
+ .subjects{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-<h1>CYRANO B3</h1>
-<p>Apprendre aujourd'hui, réussir demain.</p>
-</header>
-
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#cours">Nos cours</a>
-<a href="#abonnement">Abonnement</a>
-<a href="#connexion">Connexion</a>
-</nav>
-
-<div class="hero" id="accueil">
-<h2>Bienvenue sur Cyrano B3</h2>
-<p>Ta plateforme éducative pour apprendre, progresser et réussir ton BAC.</p>
-<a href="#cours" class="btn" style="background:#65d6a0;color:#102c65">Découvrir nos formations</a>
+<div id="auth">
+ <div class="auth-card">
+  <div class="logo">CYRANO <span>B3</span></div>
+  <p class="subtitle">Ta plateforme pour apprendre, progresser et réussir.</p>
+  <div id="loginForm">
+   <h2>Connexion</h2>
+   <div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email" placeholder="Adresse e-mail"></div>
+   <div class="field"><label>Mot de passe</label><input id="loginPassword" type="password" placeholder="Mot de passe"></div>
+   <button class="btn primary full" onclick="login()">Se connecter</button>
+   <p class="auth-switch">Pas encore de compte ? <a onclick="showSignup()">Créer un compte</a></p>
+  </div>
+  <div id="signupForm" class="hidden">
+   <h2>Créer un compte élève</h2>
+   <div class="field"><label>Nom complet</label><input id="signupName" placeholder="Ton nom complet"></div>
+   <div class="field"><label>Adresse e-mail</label><input id="signupEmail" type="email" placeholder="Adresse e-mail"></div>
+   <div class="field"><label>Mot de passe</label><input id="signupPassword" type="password" placeholder="Au moins 6 caractères"></div>
+   <button class="btn primary full" onclick="signup()">Créer mon compte</button>
+   <p class="auth-switch">Déjà inscrit ? <a onclick="showLogin()">Se connecter</a></p>
+  </div>
+  <div id="authMsg"></div>
+ </div>
 </div>
 
-<section id="cours">
-<h2>Nos formations</h2>
-<div class="courses">
-<div class="course"><h3>📖 Français</h3><p>Grammaire, orthographe, expression écrite et littérature.</p></div>
-<div class="course"><h3>🇬🇧 Anglais</h3><p>Vocabulaire, grammaire et expression orale.</p></div>
-<div class="course"><h3>🇪🇸 Espagnol</h3><p>Conjugaison, vocabulaire et exercices.</p></div>
-<div class="course"><h3>📘 Philosophie</h3><p>Dissertations, citations et méthodes.</p></div>
-</div>
-</section>
+<div id="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="logo">CYRANO <span>B3</span></div>
+  <div class="menu-label">MENU PRINCIPAL</div>
+  <div id="navigation"></div>
+  <div class="sidebar-bottom">
+   <button class="nav" onclick="logout()">↪ Déconnexion</button>
+   <div class="profile-mini">
+    <div class="avatar" id="avatar">C</div>
+    <div><b id="sideName">Utilisateur</b><small id="sideRole">Élève</small></div>
+   </div>
+  </div>
+ </aside>
 
-<section class="price" id="abonnement">
-<h2>Notre abonnement</h2>
-<p>Accède à nos formations et fiches de révision.</p>
-<h3>1 000 FCFA / mois</h3>
-<p>Le système de paiement sera ajouté ultérieurement.</p>
-</section>
+ <main class="main">
+  <header class="topbar">
+   <div style="display:flex;align-items:center;gap:12px">
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <h2 id="pageTitle">Tableau de bord</h2>
+   </div>
+   <div class="top-right"><span class="tag" id="roleTag">ESPACE ÉLÈVE</span></div>
+  </header>
 
-<section id="connexion">
-<h2>Espace utilisateur</h2>
-<div class="login">
-<div id="authForms">
-<h3>Créer un compte</h3>
-<form id="signupForm">
-<input type="text" id="signupName" placeholder="Nom complet" maxlength="100" autocomplete="name" required>
-<input type="email" id="signupEmail" placeholder="Adresse e-mail" autocomplete="email" required>
-<input type="password" id="signupPassword" placeholder="Mot de passe (6 caractères minimum)" minlength="6" autocomplete="new-password" required>
-<button type="submit" id="signupButton">Créer mon compte</button>
-</form>
-<div id="signupMessage" class="message hidden"></div>
-<hr style="margin:25px 0">
-<h3>Déjà inscrit ? Connexion</h3>
-<form id="loginForm">
-<input type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email" required>
-<input type="password" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password" required>
-<button type="submit" id="loginButton">Se connecter</button>
-</form>
-<div id="loginMessage" class="message hidden"></div>
-</div>
-</div>
-</section>
+  <section class="section active" id="dashboard">
+   <div class="welcome">
+    <div><h1 id="welcomeTitle">Bienvenue sur Cyrano B3 !</h1>
+     <p>Apprends à ton rythme et avance chaque jour vers la réussite.</p></div>
+    <div class="welcome-mark">🎓</div>
+   </div>
+   <div class="stats">
+    <div class="stat"><div class="stat-top">Cours disponibles <span class="stat-icon">📚</span></div><strong id="statCourses">0</strong><small>Leçons publiées</small></div>
+    <div class="stat"><div class="stat-top">Fiches <span class="stat-icon">📄</span></div><strong id="statFiles">0</strong><small>Documents disponibles</small></div>
+    <div class="stat"><div class="stat-top">Matières <span class="stat-icon">📘</span></div><strong>4</strong><small>Domaines d'apprentissage</small></div>
+    <div class="stat"><div class="stat-top">Abonnement <span class="stat-icon">⭐</span></div><strong>500 F</strong><small>Par mois</small></div>
+   </div>
+   <div class="content-grid">
+    <div class="panel">
+     <div class="panel-head"><h3>Explorer les matières</h3></div>
+     <div class="subjects">
+      <div class="subject-card"><div class="subject-icon">📖</div><div><b>Français</b><small>Lecture, grammaire, littérature</small></div></div>
+      <div class="subject-card"><div class="subject-icon">🌍</div><div><b>Anglais</b><small>Vocabulary, grammar, speaking</small></div></div>
+      <div class="subject-card"><div class="subject-icon">🇪🇸</div><div><b>Espagnol</b><small>Vocabulaire et expression</small></div></div>
+      <div class="subject-card"><div class="subject-icon">💭</div><div><b>Philosophie</b><small>Notions, auteurs et méthodes</small></div></div>
+     </div>
+    </div>
+    <div class="panel">
+     <h3>Derniers cours publiés</h3>
+     <div id="recentCourses"><div class="empty">Chargement des cours...</div></div>
+    </div>
+   </div>
+  </section>
 
-<section id="studentArea" class="hidden">
-<div class="dashboard">
-<div class="welcome">
-<h2>Bienvenue sur CYRANO B3 ! 🎓</h2>
-<h3>Bonjour, <span id="studentName">Élève</span> !</h3>
-<p>Retrouve ici tes formations et tes outils de révision.</p>
-<span class="role-label">ESPACE ÉLÈVE</span>
-</div>
-<h2 class="dashboard-title">🎓 TON ESPACE ÉLÈVE</h2>
-<div class="menu">
-<button data-page="francais"><strong>📖 Français</strong><span>Cours, grammaire et orthographe</span></button>
-<button data-page="anglais"><strong>🇬🇧 Anglais</strong><span>Leçons, vocabulaire et exercices</span></button>
-<button data-page="espagnol"><strong>🇪🇸 Espagnol</strong><span>Conjugaison et apprentissage</span></button>
-<button data-page="philosophie"><strong>📘 Philosophie</strong><span>Dissertations, citations et méthodes</span></button>
-<button data-page="fiches"><strong>📚 Fiches de révision</strong><span>Consulter les PDF et les photos</span></button>
-<button data-page="exercices"><strong>✍️ Exercices</strong><span>Tester tes connaissances</span></button>
-<button data-page="abonnement"><strong>💳 Mon abonnement</strong><span>Informations sur les abonnements</span></button>
-</div>
-<button class="logout" data-logout>Se déconnecter</button>
-</div>
-</section>
+  <section class="section" id="courses">
+   <h2 class="section-title">📚 Les cours</h2>
+   <p class="section-desc">Retrouve les leçons publiées sur Cyrano B3.</p>
+   <div id="courseCreate" class="panel hidden">
+    <h3>Ajouter un cours</h3>
+    <form id="courseForm">
+     <div class="form-grid">
+      <div class="field"><label>Matière</label><select id="courseSubject"><option>Français</option><option>Anglais</option><option>Espagnol</option><option>Philosophie</option></select></div>
+      <div class="field"><label>Titre du cours</label><input id="courseTitle" required placeholder="Titre de la leçon"></div>
+      <div class="field wide"><label>Contenu du cours</label><textarea id="courseContent" rows="6" placeholder="Écris le contenu de la leçon..." required></textarea></div>
+     </div>
+     <div class="actions"><button class="btn green" type="submit" data-status="published">Publier le cours</button><button class="btn light" type="submit" data-status="draft">Enregistrer en brouillon</button></div>
+    </form>
+    <div id="courseMsg"></div>
+   </div>
+   <div class="list-box"><h3>Bibliothèque des cours</h3><div id="courseList"><div class="empty">Chargement...</div></div></div>
+  </section>
 
-<section id="assistantArea" class="hidden">
-<div class="dashboard">
-<div class="welcome">
-<h2>ESPACE ASSISTANT 🧑‍🏫</h2>
-<h3>Bienvenue, <span id="assistantName">Assistant</span> !</h3>
-<p>Gère les contenus pédagogiques et accompagne les élèves de Cyrano B3.</p>
-<span class="role-label">COMPTE ASSISTANT</span>
-</div>
-<h2 class="dashboard-title">🛠️ GESTION PÉDAGOGIQUE</h2>
-<div class="menu">
-<button data-page="gestionCours"><strong>📘 Gestion des cours</strong><span>Créer, modifier et publier les leçons</span></button>
-<button data-page="gestionFiches"><strong>📚 Gestion des fiches</strong><span>Ajouter des PDF et des photos</span></button>
-<button data-page="gestionExercices"><strong>✍️ Gestion des exercices</strong><span>Préparer les exercices et corrections</span></button>
-<button data-page="gestionEleves"><strong>👥 Suivi des élèves</strong><span>Consulter les informations autorisées</span></button>
-</div>
-<div class="notice">
-<strong>Limites de ton compte :</strong>
-Tu ne peux pas gérer les paiements, modifier les abonnements ou changer les paramètres administrateur.
-</div>
-<button class="logout" data-logout>Se déconnecter</button>
-</div>
-</section>
+  <section class="section" id="files">
+   <h2 class="section-title">📄 Fiches et documents</h2>
+   <p class="section-desc">Consulte les fiches de révision et les documents disponibles.</p>
+   <div id="fileUpload" class="panel hidden">
+    <h3>Ajouter une fiche</h3>
+    <div class="form-grid">
+     <div class="field"><label>Matière</label><select id="fileSubject"><option>Français</option><option>Anglais</option><option>Espagnol</option><option>Philosophie</option></select></div>
+     <div class="field"><label>Fichier PDF ou image</label><input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
+    </div>
+    <button class="btn green" onclick="uploadFile()">Envoyer la fiche</button>
+    <div id="fileMsg"></div>
+   </div>
+   <div class="list-box"><h3>Documents disponibles</h3><div id="fileList"><div class="empty">Chargement...</div></div></div>
+  </section>
 
-<section id="adminArea" class="hidden">
-<div class="dashboard">
-<div class="welcome">
-<h2>ESPACE ADMINISTRATEUR 👑</h2>
-<h3>Bienvenue, <span id="adminName">Administrateur</span> !</h3>
-<p>Voici ton espace de contrôle général de la plateforme Cyrano B3.</p>
-<span class="role-label">ADMINISTRATEUR PRINCIPAL</span>
-</div>
-<h2 class="dashboard-title">⚙️ ADMINISTRATION GÉNÉRALE</h2>
-<div class="menu">
-<button data-page="adminEleves"><strong>👥 Gestion des élèves</strong><span>Consulter et gérer les comptes</span></button>
-<button data-page="adminAssistants"><strong>🧑‍🏫 Gestion des assistants</strong><span>Gérer les accès des assistants</span></button>
-<button data-page="adminContenus"><strong>📚 Gestion des contenus</strong><span>Organiser les formations et documents</span></button>
-<button data-page="adminAbonnements"><strong>💳 Abonnements</strong><span>Consulter les abonnements</span></button>
-<button data-page="adminPaiements"><strong>💰 Paiements Wave</strong><span>Suivre les paiements confirmés</span></button>
-<button data-page="adminParametres"><strong>⚙️ Paramètres</strong><span>Configuration de la plateforme</span></button>
-</div>
-<div class="notice">
-<strong>Contrôle administrateur :</strong>
-Les fonctions sensibles seront activées progressivement.
-</div>
-<button class="logout" data-logout>Se déconnecter</button>
-</div>
-</section>
+  <section class="section" id="exercises">
+   <h2 class="section-title">✍️ Exercices</h2>
+   <p class="section-desc">Un espace pour s'entraîner et vérifier ses connaissances.</p>
+   <div class="panel"><h3>Exercices</h3><div class="notice">L'espace exercices est prévu dans cette interface, mais les exercices interactifs et leur correction automatique nécessitent encore la mise en place de leur base de données.</div></div>
+  </section>
 
-<section id="contentPage" class="hidden">
-<div class="page-content">
-<button class="back" id="backButton">← Retour à mon espace</button>
-<h2 id="pageTitle">Ma rubrique</h2>
-<div id="pageDescription"></div>
+  <section class="section" id="students">
+   <h2 class="section-title">👥 Gestion des élèves</h2>
+   <p class="section-desc">Consulte les profils des utilisateurs de la plateforme.</p>
+   <div class="list-box"><div id="studentList">Chargement...</div></div>
+  </section>
+
+  <section class="section" id="assistants">
+   <h2 class="section-title">🧑‍🏫 Gestion des assistants</h2>
+   <p class="section-desc">Consulte les profils des assistants de Cyrano B3.</p>
+   <div class="list-box"><div id="assistantList">Chargement...</div></div>
+  </section>
+
+  <section class="section" id="tracking">
+   <h2 class="section-title">📊 Suivi des élèves</h2>
+   <p class="section-desc">Espace de suivi pédagogique.</p>
+   <div class="panel"><div class="notice">Le suivi détaillé des progrès, des résultats et des exercices sera activé après la création des tables de suivi correspondantes.</div></div>
+  </section>
+
+  <section class="section" id="subscription">
+   <h2 class="section-title">⭐ Abonnement</h2>
+   <p class="section-desc">Accède aux ressources pédagogiques de Cyrano B3.</p>
+   <div class="panel" style="max-width:450px">
+    <h3>Abonnement mensuel</h3>
+    <div class="price">500 FCFA <span>/ mois</span></div>
+    <p style="color:var(--muted);line-height:1.6">Accès aux cours et aux fiches de révision selon les conditions de ton abonnement.</p>
+    <div class="notice">Le système de paiement et l'activation automatique ne sont pas encore configurés. Ne fais aucun paiement sur cette page pour le moment.</div>
+   </div>
+  </section>
+
+  <section class="section" id="payments">
+   <h2 class="section-title">💳 Paiements Wave</h2>
+   <p class="section-desc">Administration des paiements et abonnements.</p>
+   <div class="panel"><div class="notice">Le module de validation Wave doit encore être relié à un système sécurisé côté serveur. Cette page n'enregistre pas encore de paiements.</div></div>
+  </section>
+
+  <section class="section" id="settings">
+   <h2 class="section-title">⚙️ Paramètres</h2>
+   <p class="section-desc">Paramètres de la plateforme.</p>
+   <div class="panel"><div class="notice">Les paramètres avancés seront ajoutés dans une prochaine version.</div></div>
+  </section>
+ </main>
 </div>
-</section>
-
-<footer>
-<h3>CYRANO B3</h3>
-<p>La réussite commence ici.</p>
-<p>© 2026 Cyrano B3 - Tous droits réservés.</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://mvdroggateyyxpgcfsyb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
-const BUCKET = "cyrano-fiches";
+const SUPABASE_URL="https://mvdroggateyyxpgcfsyb.supabase.co";
+const SUPABASE_KEY="sb_publishable_zy19WBQvgBhyXWKr53Fakg_gZ-rjIU4";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile=null,currentRole="student";
+const bucket="cyrano-fiches";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const authForms = document.getElementById("authForms");
-const studentArea = document.getElementById("studentArea");
-const assistantArea = document.getElementById("assistantArea");
-const adminArea = document.getElementById("adminArea");
-const contentPage = document.getElementById("contentPage");
-
-let currentSession = null;
-let currentProfile = null;
-let currentRole = null;
-let editingCourseId = null;
-
-const subjects = {
-  francais: "Français",
-  anglais: "Anglais",
-  espagnol: "Espagnol",
-  philosophie: "Philosophie"
+function message(id,text,type="error"){ $(id).innerHTML=`<div class="${type}">${escapeHTML(text)}</div>`; }
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showSignup(){$("loginForm").classList.add("hidden");$("signupForm").classList.remove("hidden");$("authMsg").innerHTML="";}
+function showLogin(){$("signupForm").classList.add("hidden");$("loginForm").classList.remove("hidden");$("authMsg").innerHTML="";}
+async function signup(){
+ const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
+ if(!name||!email||password.length<6)return message("authMsg","Remplis tous les champs. Le mot de passe doit contenir au moins 6 caractères.");
+ const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+ if(error)return message("authMsg",error.message);
+ message("authMsg","Compte créé. Vérifie ton e-mail si une confirmation est demandée, puis connecte-toi.","success");
+ showLogin();
+}
+async function login(){
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error)return message("authMsg",error.message);
+ await boot();
+}
+async function logout(){await db.auth.signOut();location.reload();}
+async function boot(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){$("auth").style.display="flex";$("app").style.display="none";return;}
+ currentUser=user;
+ const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(error){message("authMsg","Impossible de lire ton profil : "+error.message);return;}
+ if(!profile){message("authMsg","Profil introuvable. Contacte l'administrateur.");return;}
+ currentProfile=profile;currentRole=profile.role||"student";
+ if(!["student","admin","assistant"].includes(currentRole)){message("authMsg","Rôle de compte non reconnu.");return;}
+ $("auth").style.display="none";$("app").style.display="block";
+ const name=profile.full_name||user.email;
+ $("sideName").textContent=name;$("avatar").textContent=name.charAt(0).toUpperCase();
+ $("sideRole").textContent=roleName(currentRole);
+ $("welcomeTitle").textContent="Bienvenue, "+name.split(" ")[0]+" !";
+ $("roleTag").textContent=roleName(currentRole).toUpperCase();
+ buildNavigation();showSection("dashboard");refreshDashboard();
+}
+function roleName(r){return r==="admin"?"Administrateur":r==="assistant"?"Assistant":"Élève";}
+const menus={
+ student:[["dashboard","⌂","Tableau de bord"],["courses","📚","Cours"],["files","📄","Fiches"],["exercises","✍️","Exercices"],["subscription","⭐","Abonnement"]],
+ assistant:[["dashboard","⌂","Tableau de bord"],["courses","📚","Gestion des cours"],["files","📄","Gestion des fiches"],["exercises","✍️","Exercices"],["tracking","📊","Suivi des élèves"]],
+ admin:[["dashboard","⌂","Tableau de bord"],["courses","📚","Gestion des cours"],["files","📄","Gestion des fiches"],["exercises","✍️","Exercices"],["students","👥","Gestion des élèves"],["assistants","🧑‍🏫","Gestion des assistants"],["payments","💳","Paiements Wave"],["settings","⚙️","Paramètres"]]
 };
-
-function showMessage(id, message, success) {
-  const element = document.getElementById(id);
-  if (!element) return;
-  element.textContent = message;
-  element.classList.remove("hidden");
-  element.style.background = success ? "#e5f5ee" : "#fde8e8";
-  element.style.color = success ? "#166534" : "#991b1b";
+function buildNavigation(){
+ $("navigation").innerHTML=menus[currentRole].map(([id,icon,label])=>`<button class="nav" id="nav-${id}" onclick="showSection('${id}')"><span class="ico">${icon}</span>${label}</button>`).join("");
 }
-
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
+function showSection(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ $("nav-"+id)?.classList.add("active");
+ const nav=menus[currentRole].find(x=>x[0]===id);
+ $("pageTitle").textContent=nav?nav[2]:"Tableau de bord";
+ $("sidebar").classList.remove("open");
+ if(id==="courses")loadCourses();
+ if(id==="files")loadFiles();
+ if(id==="students")loadProfiles("student");
+ if(id==="assistants")loadProfiles("assistant");
+ if(id==="tracking")loadProfiles("student", "tracking");
 }
-
-function hideAllSpaces() {
-  studentArea.classList.add("hidden");
-  assistantArea.classList.add("hidden");
-  adminArea.classList.add("hidden");
-  contentPage.classList.add("hidden");
+function toggleMenu(){$("sidebar").classList.toggle("open");}
+function canManage(){return currentRole==="admin"||currentRole==="assistant";}
+async function refreshDashboard(){
+ const {data:courses}=await db.from("courses").select("id").eq("status","published");
+ $("statCourses").textContent=courses?.length??0;
+ const {data:recent}=await db.from("courses").select("*").eq("status","published").order("created_at",{ascending:false}).limit(4);
+ $("recentCourses").innerHTML=recent?.length?recent.map(c=>`<div class="course-item"><div><b>${escapeHTML(c.title)}</b><small>${escapeHTML(c.subject)}</small></div><button class="btn light" onclick="openCourse('${c.id}')">Lire</button></div>`).join(""):'<div class="empty">Aucun cours publié pour le moment.</div>';
 }
-
-function showLogin() {
-  currentSession = null;
-  currentProfile = null;
-  currentRole = null;
-  hideAllSpaces();
-  authForms.classList.remove("hidden");
+async function loadCourses(){
+ $("courseCreate").classList.toggle("hidden",!canManage());
+ const {data,error}=await db.from("courses").select("*").eq("status","published").order("created_at",{ascending:false});
+ if(error){$("courseList").innerHTML=`<div class="error">${escapeHTML(error.message)}</div>`;return;}
+ window.loadedCourses=data||[];
+ $("courseList").innerHTML=window.loadedCourses.length?window.loadedCourses.map(c=>`<div class="course-item"><div><b>${escapeHTML(c.title)}</b><small>${escapeHTML(c.subject)}</small></div><button class="btn primary" onclick="openCourse('${c.id}')">Consulter</button></div>`).join(""):'<div class="empty">Aucun cours publié.</div>';
 }
-
-function displayCorrectSpace() {
-  hideAllSpaces();
-
-  if (!currentSession || !currentProfile) {
-    authForms.classList.remove("hidden");
-    return;
-  }
-
-  authForms.classList.add("hidden");
-
-  const fullName = currentProfile.full_name ||
-    currentSession.user.email || "Utilisateur";
-
-  if (currentRole === "admin") {
-    document.getElementById("adminName").textContent = fullName;
-    adminArea.classList.remove("hidden");
-  } else if (currentRole === "assistant") {
-    document.getElementById("assistantName").textContent = fullName;
-    assistantArea.classList.remove("hidden");
-  } else if (currentRole === "student") {
-    document.getElementById("studentName").textContent = fullName;
-    studentArea.classList.remove("hidden");
-  } else {
-    authForms.classList.remove("hidden");
-    showMessage("loginMessage", "Rôle non reconnu. Contacte l'administrateur.", false);
-  }
+async function openCourse(id){
+ const c=(window.loadedCourses||[]).find(x=>String(x.id)===String(id));
+ if(!c){const {data}=await db.from("courses").select("*").eq("id",id).maybeSingle();if(!data)return;displayCourse(data);return;}
+ displayCourse(c);
 }
-
-async function loadUserProfile(session) {
-  if (!session || !session.user) {
-    showLogin();
-    return;
-  }
-
-  currentSession = session;
-
-  try {
-    const {data, error} = await supabaseClient
-      .from("profiles")
-      .select("id, full_name, role")
-      .eq("id", session.user.id)
-      .single();
-
-    if (error) throw error;
-    if (!data) throw new Error("Aucun profil trouvé.");
-
-    currentProfile = data;
-    currentRole = data.role;
-    displayCorrectSpace();
-  } catch (error) {
-    hideAllSpaces();
-    authForms.classList.remove("hidden");
-    showMessage("loginMessage", "Impossible de charger le profil : " + error.message, false);
-  }
+function displayCourse(c){
+ const w=window.open("","_blank");
+ if(!w){alert("Autorise l'ouverture de fenêtres pour consulter ce cours.");return;}
+ w.document.write(`<html><head><meta charset="UTF-8"><title>${escapeHTML(c.title)}</title><style>body{font-family:Arial;max-width:850px;margin:35px auto;padding:20px;line-height:1.8;color:#172554}h1{color:#102c65}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>${escapeHTML(c.title)}</h1><p>${escapeHTML(c.subject)}</p><hr><pre>${escapeHTML(c.content)}</pre></body></html>`);
+ w.document.close();
 }
-
-/* INSCRIPTION */
-
-document.getElementById("signupForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-  const button = document.getElementById("signupButton");
-
-  button.disabled = true;
-  button.textContent = "Patientez...";
-
-  try {
-    const {data, error} = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {data: {full_name: name}}
-    });
-
-    if (error) throw error;
-    this.reset();
-
-    if (data.session) {
-      await loadUserProfile(data.session);
-      showMessage("signupMessage", "Compte créé. Bienvenue sur Cyrano B3 !", true);
-    } else {
-      showMessage("signupMessage", "Inscription enregistrée. Vérifie ta boîte e-mail puis connecte-toi.", true);
-    }
-  } catch (error) {
-    showMessage("signupMessage", "Erreur : " + error.message, false);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Créer mon compte";
-  }
+$("courseForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!canManage())return;
+ const status=e.submitter?.dataset.status||"draft";
+ const values={subject:$("courseSubject").value,title:$("courseTitle").value.trim(),content:$("courseContent").value.trim(),status,created_by:currentUser.id};
+ const {error}=await db.from("courses").insert(values);
+ if(error){message("courseMsg",error.message);return;}
+ $("courseForm").reset();message("courseMsg",status==="published"?"Cours publié avec succès.":"Brouillon enregistré.","success");
+ loadCourses();refreshDashboard();
 });
-
-/* CONNEXION */
-
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const button = document.getElementById("loginButton");
-
-  button.disabled = true;
-  button.textContent = "Patientez...";
-
-  try {
-    const {data, error} = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-    this.reset();
-    await loadUserProfile(data.session);
-  } catch (error) {
-    showMessage("loginMessage", "Erreur de connexion : " + error.message, false);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Se connecter";
-  }
+async function uploadFile(){
+ if(!canManage())return;
+ const file=$("fileInput").files[0],subject=$("fileSubject").value;
+ if(!file)return message("fileMsg","Choisis un fichier.");
+ if(file.size>15*1024*1024)return message("fileMsg","Le fichier dépasse la limite de 15 Mo.");
+ const allowed=["application/pdf","image/jpeg","image/png","image/webp"];
+ if(!allowed.includes(file.type))return message("fileMsg","Format non accepté. Utilise PDF, JPG, PNG ou WebP.");
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=subject+"/"+Date.now()+"_"+safeName;
+ const {error}=await db.storage.from(bucket).upload(path,file,{upsert:false});
+ if(error)return message("fileMsg",error.message);
+ $("fileInput").value="";
+ message("fileMsg","Fiche envoyée avec succès.","success");
+ loadFiles();
+}
+async function loadFiles(){
+ $("fileUpload").classList.toggle("hidden",!canManage());
+ const subjects=["Français","Anglais","Espagnol","Philosophie"];
+ let files=[];
+ for(const subject of subjects){
+  const {data,error}=await db.storage.from(bucket).list(subject,{limit:100,sortBy:{column:"created_at",order:"desc"}});
+  if(!error&&data)data.filter(f=>f.name&&!f.name.startsWith(".")).forEach(f=>files.push({name:f.name,path:subject+"/"+f.name,subject}));
+ }
+ $("statFiles").textContent=files.length;
+ $("fileList").innerHTML=files.length?files.map(f=>`<div class="file-item"><div><b>📄 ${escapeHTML(f.name)}</b><small>${escapeHTML(f.subject)}</small></div><button class="btn light" onclick="openFile('${encodeURIComponent(f.path)}')">Ouvrir</button></div>`).join(""):'<div class="empty">Aucune fiche disponible.</div>';
+}
+async function openFile(encoded){
+ const path=decodeURIComponent(encoded);
+ const {data,error}=await db.storage.from(bucket).createSignedUrl(path,3600);
+ if(error){alert(error.message);return;}
+ window.open(data.signedUrl,"_blank");
+}
+async function loadProfiles(role,target){
+ const dest=target==="tracking"?"studentList":role==="student"?"studentList":"assistantList";
+ $(dest).innerHTML="Chargement...";
+ const {data,error}=await db.from("profiles").select("id,full_name,role,created_at").eq("role",role).order("created_at",{ascending:false});
+ if(error){$(dest).innerHTML=`<div class="error">Accès refusé ou erreur : ${escapeHTML(error.message)}</div>`;return;}
+ $(dest).innerHTML=data?.length?data.map(p=>`<div class="user-item"><div><b>${escapeHTML(p.full_name||"Utilisateur")}</b><small>${escapeHTML(p.role)} · ${p.created_at?new Date(p.created_at).toLocaleDateString("fr-FR"):""}</small></div></div>`).join(""):'<div class="empty">Aucun profil trouvé.</div>';
+}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){location.reload();}
 });
-
-/* COURS */
-
-function subjectLabel(subject) {
-  return subjects[subject] || subject;
-}
-
-function formatDate(value) {
-  if (!value) return "";
-  return new Date(value).toLocaleDateString("fr-FR");
-}
-
-function isContentManager() {
-  return currentRole === "admin" || currentRole === "assistant";
-}
-
-function renderCourseManager(container) {
-  container.textContent = "";
-
-  container.appendChild(makeElement(
-    "p", "", "Crée tes leçons, enregistre-les en brouillon ou publie-les."
-  ));
-
-  const card = makeElement("div", "form-card");
-  card.appendChild(makeElement("h3", "", "✏️ Ajouter un nouveau cours"));
-
-  const form = document.createElement("form");
-  form.id = "courseForm";
-
-  const subjectLabelElement = makeElement("label", "", "Matière");
-  const subjectSelect = document.createElement("select");
-  subjectSelect.id = "courseSubject";
-
-  Object.entries(subjects).forEach(([value, label]) => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    subjectSelect.appendChild(option);
-  });
-
-  const titleLabel = makeElement("label", "", "Titre du cours");
-  const titleInput = document.createElement("input");
-  titleInput.id = "courseTitle";
-  titleInput.maxLength = 180;
-  titleInput.placeholder = "Titre du cours";
-  titleInput.required = true;
-
-  const contentLabel = makeElement("label", "", "Contenu de la leçon");
-  const contentInput = document.createElement("textarea");
-  contentInput.id = "courseContent";
-  contentInput.placeholder = "Écris ici ton cours...";
-  contentInput.required = true;
-
-  const actions = makeElement("div", "form-actions");
-
-  const draftButton = makeElement("button", "", "Enregistrer brouillon");
-  draftButton.type = "submit";
-  draftButton.dataset.status = "draft";
-
-  const publishButton = makeElement("button", "", "Publier le cours");
-  publishButton.type = "submit";
-  publishButton.dataset.status = "published";
-  publishButton.style.background = "#167c75";
-
-  const cancelButton = makeElement("button", "secondary hidden", "Annuler la modification");
-  cancelButton.type = "button";
-  cancelButton.id = "cancelCourseButton";
-
-  actions.append(draftButton, publishButton, cancelButton);
-
-  const message = makeElement("div", "message hidden");
-  message.id = "courseFormMessage";
-
-  form.append(
-    subjectLabelElement, subjectSelect,
-    titleLabel, titleInput,
-    contentLabel, contentInput,
-    actions, message
-  );
-
-  card.appendChild(form);
-  container.appendChild(card);
-
-  container.appendChild(makeElement("h3", "", "📚 Mes cours enregistrés"));
-  const list = makeElement("div", "course-list");
-  list.id = "managerCourseList";
-  container.appendChild(list);
-
-  form.addEventListener("submit", saveCourse);
-  cancelButton.addEventListener("click", resetCourseForm);
-  loadManagerCourses();
-}
-
-function resetCourseForm() {
-  const form = document.getElementById("courseForm");
-  if (!form) return;
-
-  form.reset();
-  editingCourseId = null;
-  document.getElementById("courseFormMessage").classList.add("hidden");
-  document.getElementById("cancelCourseButton").classList.add("hidden");
-}
-
-async function saveCourse(e) {
-  e.preventDefault();
-
-  if (!isContentManager() || !currentSession) {
-    alert("Tu n'as pas l'autorisation.");
-    return;
-  }
-
-  const subject = document.getElementById("courseSubject").value;
-  const title = document.getElementById("courseTitle").value.trim();
-  const content = document.getElementById("courseContent").value.trim();
-  const status = e.submitter?.dataset.status || "draft";
-
-  if (!title || !content) {
-    showMessage("courseFormMessage", "Remplis le titre et le contenu.", false);
-    return;
-  }
-
-  const buttons = document.querySelectorAll("#courseForm button[type=submit]");
-  buttons.forEach(button => button.disabled = true);
-
-  try {
-    const courseData = {
-      subject,
-      title,
-      content,
-      status,
-      updated_at: new Date().toISOString()
-    };
-
-    let result;
-
-    if (editingCourseId) {
-      result = await supabaseClient.from("courses")
-        .update(courseData).eq("id", editingCourseId);
-    } else {
-      courseData.created_by = currentSession.user.id;
-      result = await supabaseClient.from("courses").insert(courseData);
-    }
-
-    if (result.error) throw result.error;
-
-    resetCourseForm();
-    await loadManagerCourses();
-    alert(status === "published" ? "Cours publié avec succès !" : "Brouillon enregistré.");
-  } catch (error) {
-    showMessage("courseFormMessage", "Erreur : " + error.message, false);
-  } finally {
-    buttons.forEach(button => button.disabled = false);
-  }
-}
-
-async function loadManagerCourses() {
-  const list = document.getElementById("managerCourseList");
-  if (!list) return;
-
-  list.textContent = "Chargement...";
-
-  try {
-    const {data, error} = await supabaseClient
-      .from("courses")
-      .select("*")
-      .order("created_at", {ascending:false});
-
-    if (error) throw error;
-    list.textContent = "";
-
-    if (!data?.length) {
-      list.appendChild(makeElement("p", "empty-state", "Aucun cours enregistré."));
-      return;
-    }
-
-    data.forEach(course => {
-      const card = makeElement("article", "lesson-card");
-      card.appendChild(makeElement("h3", "", course.title));
-      card.appendChild(makeElement(
-        "div", "lesson-meta",
-        subjectLabel(course.subject) + " • " + formatDate(course.created_at)
-      ));
-      card.appendChild(makeElement(
-        "span", "status " + course.status,
-        course.status === "published" ? "Publié" : "Brouillon"
-      ));
-      card.appendChild(makeElement("p", "", course.content.slice(0,180)));
-
-      const actions = makeElement("div", "lesson-actions");
-
-      const edit = makeElement("button", "", "Modifier");
-      edit.type = "button";
-      edit.addEventListener("click", () => {
-        editingCourseId = course.id;
-        document.getElementById("courseSubject").value = course.subject;
-        document.getElementById("courseTitle").value = course.title;
-        document.getElementById("courseContent").value = course.content;
-        document.getElementById("cancelCourseButton").classList.remove("hidden");
-        document.getElementById("courseForm").scrollIntoView({behavior:"smooth"});
-      });
-
-      const remove = makeElement("button", "danger", "Supprimer");
-      remove.type = "button";
-      remove.addEventListener("click", async () => {
-        if (!confirm("Supprimer ce cours définitivement ?")) return;
-        const {error} = await supabaseClient.from("courses").delete().eq("id", course.id);
-        if (error) alert("Erreur : " + error.message);
-        else loadManagerCourses();
-      });
-
-      actions.append(edit, remove);
-      card.appendChild(actions);
-      list.appendChild(card);
-    });
-  } catch (error) {
-    list.textContent = "Erreur de chargement : " + error.message;
-  }
-}
-
-async function renderStudentCourses(container, subjectFilter) {
-  container.textContent = "";
-
-  container.appendChild(makeElement(
-    "p", "", "Consulte les leçons publiées par l'équipe pédagogique."
-  ));
-
-  const list = makeElement("div", "course-list");
-  container.appendChild(list);
-  list.textContent = "Chargement des cours...";
-
-  try {
-    let query = supabaseClient.from("courses")
-      .select("id, subject, title, content, created_at")
-      .eq("status", "published")
-      .order("created_at", {ascending:false});
-
-    if (subjectFilter) query = query.eq("subject", subjectFilter);
-
-    const {data, error} = await query;
-    if (error) throw error;
-
-    list.textContent = "";
-
-    if (!data?.length) {
-      list.appendChild(makeElement("p", "empty-state", "Aucun cours publié pour le moment."));
-      return;
-    }
-
-    data.forEach(course => {
-      const card = makeElement("article", "lesson-card");
-      card.appendChild(makeElement("h3", "", course.title));
-      card.appendChild(makeElement(
-        "div", "lesson-meta",
-        subjectLabel(course.subject) + " • " + formatDate(course.created_at)
-      ));
-      card.appendChild(makeElement("p", "", course.content.slice(0,160)));
-
-      const button = makeElement("button", "", "Lire le cours");
-      button.addEventListener("click", () => {
-        container.textContent = "";
-        const back = makeElement("button", "back", "← Retour aux cours");
-        back.addEventListener("click", () => renderStudentCourses(container, subjectFilter));
-        const reader = makeElement("article", "reader");
-        reader.appendChild(makeElement("h2", "", course.title));
-        reader.appendChild(makeElement("div", "reader-content", course.content));
-        container.append(back, reader);
-      });
-
-      card.appendChild(button);
-      list.appendChild(card);
-    });
-  } catch (error) {
-    list.textContent = "Erreur : " + error.message;
-  }
-}
-
-/* =====================================
-   FICHES PDF ET PHOTOS
-===================================== */
-
-function safeFileName(name) {
-  return name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9._-]/g, "_")
-    .slice(0,100);
-}
-
-function isAllowedFile(file) {
-  return file &&
-    (file.type === "application/pdf" ||
-     ["image/jpeg","image/png","image/webp"].includes(file.type));
-}
-
-function renderFicheManager(container) {
-  container.textContent = "";
-
-  container.appendChild(makeElement(
-    "p", "", "Ajoute ici tes fiches de révision au format PDF ou image."
-  ));
-
-  const card = makeElement("div", "form-card");
-  card.appendChild(makeElement("h3", "", "📤 Envoyer une fiche"));
-
-  const form = document.createElement("form");
-  form.id = "ficheUploadForm";
-
-  const subjectLabelElement = makeElement("label", "", "Matière");
-  const subjectSelect = document.createElement("select");
-  subjectSelect.id = "ficheSubject";
-
-  Object.entries(subjects).forEach(([value,label]) => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    subjectSelect.appendChild(option);
-  });
-
-  const titleLabel = makeElement("label", "", "Nom de la fiche");
-  const titleInput = document.createElement("input");
-  titleInput.id = "ficheTitle";
-  titleInput.placeholder = "Exemple : Les temps en anglais";
-  titleInput.maxLength = 100;
-  titleInput.required = true;
-
-  const fileLabel = makeElement("label", "", "Choisir un PDF ou une photo");
-  const fileInput = document.createElement("input");
-  fileInput.id = "ficheFile";
-  fileInput.type = "file";
-  fileInput.accept = ".pdf,image/jpeg,image/png,image/webp";
-  fileInput.required = true;
-
-  const help = makeElement(
-    "p", "file-info",
-    "Formats acceptés : PDF, JPG, PNG et WebP. Taille maximale : 15 Mo."
-  );
-
-  const submit = makeElement("button", "", "Envoyer le document");
-  submit.type = "submit";
-  submit.id = "uploadFicheButton";
-  submit.style.background = "#167c75";
-
-  const message = makeElement("div", "message hidden");
-  message.id = "ficheUploadMessage";
-
-  form.append(
-    subjectLabelElement, subjectSelect,
-    titleLabel, titleInput,
-    fileLabel, fileInput, help, submit, message
-  );
-
-  card.appendChild(form);
-  container.appendChild(card);
-
-  container.appendChild(makeElement("h3", "", "📚 Documents déjà envoyés"));
-  const list = makeElement("div", "course-list");
-  list.id = "managerFicheList";
-  container.appendChild(list);
-
-  form.addEventListener("submit", uploadFiche);
-  loadFiches(list, true);
-}
-
-async function uploadFiche(e) {
-  e.preventDefault();
-
-  if (!isContentManager() || !currentSession) {
-    showMessage("ficheUploadMessage", "Tu n'as pas l'autorisation d'envoyer des documents.", false);
-    return;
-  }
-
-  const subject = document.getElementById("ficheSubject").value;
-  const title = document.getElementById("ficheTitle").value.trim();
-  const file = document.getElementById("ficheFile").files[0];
-  const button = document.getElementById("uploadFicheButton");
-
-  if (!title || !file) {
-    showMessage("ficheUploadMessage", "Ajoute un titre et choisis un fichier.", false);
-    return;
-  }
-
-  if (!isAllowedFile(file)) {
-    showMessage("ficheUploadMessage", "Format refusé. Choisis un PDF, JPG, PNG ou WebP.", false);
-    return;
-  }
-
-  if (file.size > 15 * 1024 * 1024) {
-    showMessage("ficheUploadMessage", "Le fichier dépasse la limite de 15 Mo.", false);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Envoi en cours...";
-
-  try {
-    const extension = file.name.includes(".")
-      ? file.name.split(".").pop().toLowerCase()
-      : "pdf";
-
-    const safeTitle = safeFileName(title) || "fiche";
-    const path = subject + "/" + Date.now() + "-" + safeTitle + "." + extension;
-
-    const {error} = await supabaseClient.storage
-      .from(BUCKET)
-      .upload(path, file, {
-        cacheControl: "3600",
-        contentType: file.type,
-        upsert: false
-      });
-
-    if (error) throw error;
-
-    document.getElementById("ficheUploadForm").reset();
-    showMessage("ficheUploadMessage", "Document envoyé avec succès !", true);
-
-    await loadFiches(document.getElementById("managerFicheList"), true);
-  } catch (error) {
-    showMessage(
-      "ficheUploadMessage",
-      "Échec de l'envoi : " + error.message,
-      false
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = "Envoyer le document";
-  }
-}
-
-async function loadFiches(container, managerView) {
-  if (!container) return;
-
-  container.textContent = "Chargement des documents...";
-
-  try {
-    container.textContent = "";
-    let total = 0;
-
-    for (const [subject, label] of Object.entries(subjects)) {
-      const {data, error} = await supabaseClient.storage
-        .from(BUCKET)
-        .list(subject, {
-          limit: 100,
-          sortBy: {column:"created_at",order:"desc"}
-        });
-
-      if (error) throw error;
-
-      const files = (data || []).filter(file => file.name && file.id);
-
-      if (!files.length) continue;
-
-      const heading = makeElement("h3", "", label);
-      heading.style.color = "#167c75";
-      heading.style.marginTop = "18px";
-      container.appendChild(heading);
-
-      for (const file of files) {
-        const path = subject + "/" + file.name;
-
-        const {data: signedData, error: signedError} =
-          await supabaseClient.storage
-            .from(BUCKET)
-            .createSignedUrl(path, 3600);
-
-        if (signedError) throw signedError;
-
-        const url = signedData.signedUrl;
-        const card = makeElement("article", "lesson-card");
-
-        const displayName = file.name.replace(/^\d+-/, "");
-        card.appendChild(makeElement("h3", "", displayName));
-        card.appendChild(makeElement(
-          "div", "lesson-meta", label + " • Document pédagogique"
-        ));
-
-        const isImage = /\.(jpg|jpeg|png|webp)$/i.test(file.name);
-
-        if (isImage) {
-          const img = document.createElement("img");
-          img.src = url;
-          img.alt = displayName;
-          img.className = "resource-image";
-          img.loading = "lazy";
-          card.appendChild(img);
-        } else if (/\.pdf$/i.test(file.name)) {
-          card.appendChild(makeElement(
-            "p", "", "📄 Document PDF disponible."
-          ));
-        }
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "resource-link";
-        link.textContent = isImage ? "Ouvrir la photo" : "Ouvrir le PDF";
-        card.appendChild(link);
-
-        container.appendChild(card);
-        total++;
-      }
-    }
-
-    if (total === 0) {
-      container.appendChild(makeElement(
-        "p", "empty-state", "Aucune fiche n'a encore été publiée."
-      ));
-    }
-  } catch (error) {
-    container.textContent = "";
-    container.appendChild(makeElement(
-      "p", "empty-state", "Impossible de charger les documents : " + error.message
-    ));
-  }
-}
-
-function renderStudentFiches(container) {
-  container.textContent = "";
-  container.appendChild(makeElement(
-    "p", "", "Voici les fiches et les photos publiées par l'équipe pédagogique."
-  ));
-
-  const list = makeElement("div", "course-list");
-  container.appendChild(list);
-  loadFiches(list, false);
-}
-
-/* =====================================
-   PAGES
-===================================== */
-
-const pages = {
-  francais:{roles:["student","admin","assistant"],title:"📖 Formation Français",subject:"francais"},
-  anglais:{roles:["student","admin","assistant"],title:"🇬🇧 Formation Anglais",subject:"anglais"},
-  espagnol:{roles:["student","admin","assistant"],title:"🇪🇸 Formation Espagnol",subject:"espagnol"},
-  philosophie:{roles:["student","admin","assistant"],title:"📘 Formation Philosophie",subject:"philosophie"},
-
-  fiches:{roles:["student","admin","assistant"],title:"📚 Fiches de révision",ficheStudent:true},
-  exercices:{roles:["student","admin","assistant"],title:"✍️ Exercices",description:"La gestion des exercices sera ajoutée dans une prochaine étape."},
-  abonnement:{roles:["student","admin"],title:"💳 Mon abonnement",description:"Les abonnements et les paiements seront ajoutés ultérieurement."},
-
-  gestionCours:{roles:["assistant","admin"],title:"📘 Gestion des cours",manager:true},
-  gestionFiches:{roles:["assistant","admin"],title:"📚 Gestion des fiches",ficheManager:true},
-  gestionExercices:{roles:["assistant","admin"],title:"✍️ Gestion des exercices",description:"La création des exercices sera ajoutée dans une prochaine étape."},
-  gestionEleves:{roles:["assistant","admin"],title:"👥 Suivi des élèves",description:"Le suivi pédagogique sera ajouté dans une prochaine étape."},
-
-  adminEleves:{roles:["admin"],title:"👥 Gestion des élèves",description:"La gestion des comptes élèves sera ajoutée dans une prochaine étape."},
-  adminAssistants:{roles:["admin"],title:"🧑‍🏫 Gestion des assistants",description:"La gestion des comptes assistants sera ajoutée dans une prochaine étape."},
-  adminContenus:{roles:["admin"],title:"📚 Gestion des contenus",manager:true},
-  adminAbonnements:{roles:["admin"],title:"💳 Gestion des abonnements",description:"Cette fonctionnalité sera ajoutée ultérieurement."},
-  adminPaiements:{roles:["admin"],title:"💰 Paiements Wave",description:"Cette fonctionnalité sera ajoutée ultérieurement."},
-  adminParametres:{roles:["admin"],title:"⚙️ Paramètres",description:"Les paramètres seront ajoutés progressivement."}
-};
-
-async function openPage(key) {
-  if (!currentSession || !currentProfile) return;
-
-  const page = pages[key];
-  if (!page) return;
-
-  if (!page.roles.includes(currentRole)) {
-    alert("Tu n'as pas l'autorisation d'accéder à cette rubrique.");
-    return;
-  }
-
-  document.getElementById("pageTitle").textContent = page.title;
-  const description = document.getElementById("pageDescription");
-  description.textContent = "";
-
-  hideAllSpaces();
-  authForms.classList.add("hidden");
-  contentPage.classList.remove("hidden");
-
-  if (page.manager) {
-    renderCourseManager(description);
-  } else if (page.subject) {
-    await renderStudentCourses(description, page.subject);
-  } else if (page.ficheManager) {
-    renderFicheManager(description);
-  } else if (page.ficheStudent) {
-    renderStudentFiches(description);
-  } else {
-    description.appendChild(makeElement("p", "", page.description || ""));
-    description.appendChild(makeElement(
-      "div", "notice", "Cette rubrique sera activée progressivement."
-    ));
-  }
-
-  contentPage.scrollIntoView({behavior:"smooth"});
-}
-
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => openPage(button.dataset.page));
-});
-
-document.getElementById("backButton").addEventListener("click", () => {
-  contentPage.classList.add("hidden");
-  displayCorrectSpace();
-
-  const activeArea = currentRole === "admin"
-    ? adminArea
-    : currentRole === "assistant"
-      ? assistantArea
-      : studentArea;
-
-  activeArea.scrollIntoView({behavior:"smooth"});
-});
-
-/* DÉCONNEXION */
-
-document.querySelectorAll("[data-logout]").forEach(button => {
-  button.addEventListener("click", async function() {
-    this.disabled = true;
-
-    try {
-      const {error} = await supabaseClient.auth.signOut();
-      if (error) throw error;
-      showLogin();
-      showMessage("loginMessage", "Tu es déconnecté. À bientôt !", true);
-      document.getElementById("connexion").scrollIntoView({behavior:"smooth"});
-    } catch (error) {
-      alert("Erreur de déconnexion : " + error.message);
-    } finally {
-      this.disabled = false;
-    }
-  });
-});
-
-/* SESSION */
-
-async function checkSession() {
-  try {
-    const {data,error} = await supabaseClient.auth.getSession();
-    if (error) throw error;
-
-    if (data.session) await loadUserProfile(data.session);
-    else showLogin();
-  } catch (error) {
-    showLogin();
-    showMessage("loginMessage", "Erreur de session : " + error.message, false);
-  }
-}
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  setTimeout(() => {
-    if (session) loadUserProfile(session);
-    else showLogin();
-  }, 0);
-});
-
-checkSession();
+boot();
 </script>
 </body>
 </html>
-
-
